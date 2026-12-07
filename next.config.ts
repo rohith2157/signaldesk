@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
       "./tools/**",
       "./node_modules/**/onnxruntime-node/**",
       "./node_modules/**/@huggingface/transformers/**",
-      "./node_modules/**/*.node",
       "./node_modules/**/*.wasm",
     ],
   },

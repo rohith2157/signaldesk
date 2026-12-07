@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "concurrently -n WEB,WORKER -c blue,green \"next dev --turbopack\" \"tsx src/worker/scheduler.ts\"",
     "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "preview": "concurrently -n WEB,WORKER -c blue,green \"next start\" \"tsx src/worker/scheduler.ts\"",
     "lint": "next lint",
