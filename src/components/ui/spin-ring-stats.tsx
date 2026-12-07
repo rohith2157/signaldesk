@@ -139,7 +139,7 @@ export function SpinRingStats({
                   }}
                   className={[
                     "group absolute flex h-[320px] w-[248px] flex-col justify-between overflow-hidden rounded-[20px] p-6 text-left text-white select-none",
-                    "transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                    "transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                     "ring-1 ring-inset ring-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0033FF]",
                     "sm:h-[344px] sm:w-[238px] md:w-[252px]",
                     isActive

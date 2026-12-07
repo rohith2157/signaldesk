@@ -68,7 +68,7 @@ const DEFAULT_ITEMS: GooeyNavItem[] = [
   { label: "Contact", href: "#" },
 ];
 
-const MAX_DROPS = 32;
+const MAX_DROPS = 10;
 const MAX_PILLS = 4;
 const MARGIN = 72;
 
@@ -303,9 +303,9 @@ export function GooeyNav({
   colors = [],
   size = "md",
   frame = true,
-  animationTime = 600,
-  particleCount = 15,
-  timeVariance = 300,
+  animationTime = 240,
+  particleCount = 8,
+  timeVariance = 80,
   spread = 56,
   gooeyness = 0.5,
   wobble = 0.5,
@@ -393,7 +393,7 @@ export function GooeyNav({
 
     const measure = () => {
       const box = stage.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
       view.width = box.width;
       view.height = box.height;
       const outerWidth = box.width + MARGIN * 2;
@@ -414,61 +414,6 @@ export function GooeyNav({
         const rect = item.getBoundingClientRect();
         return { x: rect.left - box.left, y: rect.top - box.top, w: rect.width, h: rect.height };
       });
-    };
-
-    const trace = (
-      boxes: Array<{ cx: number; cy: number; hw: number; hh: number }>,
-      blobs: Array<{ x: number; y: number; r: number; tx: number; ty: number }>,
-      smooth: number
-    ) => {
-      const field = (x: number, y: number) => {
-        let d = 1e5;
-        const merge = (value: number) => {
-          const h = clamp01(0.5 + (0.5 * (value - d)) / smooth);
-          d = value + (d - value) * h - smooth * h * (1 - h);
-        };
-        for (const box of boxes) {
-          const r = Math.min(box.hw, box.hh);
-          const qx = Math.abs(x - box.cx) - box.hw + r;
-          const qy = Math.abs(y - box.cy) - box.hh + r;
-          merge(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r);
-        }
-        for (const blob of blobs) {
-          const px = x - blob.x;
-          const py = y - blob.y;
-          const bx = -blob.tx;
-          const by = -blob.ty;
-          const span = bx * bx + by * by;
-          const h = span > 0.0001 ? clamp01((px * bx + py * by) / span) : 0;
-          const value = Math.hypot(px - bx * h, py - by * h) - blob.r;
-          if (value > d + smooth) continue;
-          merge(value);
-        }
-        return d;
-      };
-      const step = 2;
-      const parts: string[] = [];
-      for (let y = 0; y < view.height; y += 1) {
-        const cy = y + 0.5;
-        let previous = field(0, cy);
-        let start: number | null = previous < 0 ? 0 : null;
-        for (let x = step; x <= view.width + step; x += step) {
-          const value = field(Math.min(x, view.width), cy);
-          if (previous < 0 !== value < 0) {
-            const cross = x - step + (step * previous) / (previous - value);
-            if (value < 0) start = cross;
-            else if (start !== null) {
-              parts.push(`M${start.toFixed(1)},${y}H${cross.toFixed(1)}V${y + 1}H${start.toFixed(1)}Z`);
-              start = null;
-            }
-          }
-          previous = value;
-        }
-        if (start !== null) {
-          parts.push(`M${start.toFixed(1)},${y}H${view.width}V${y + 1}H${start.toFixed(1)}Z`);
-        }
-      }
-      return parts.join("");
     };
 
     const pill = (index: number) => {
@@ -560,10 +505,14 @@ export function GooeyNav({
       const smooth = height * (0.18 + 0.5 * clamp01(s.gooeyness));
       const boxes: Array<{ cx: number; cy: number; hw: number; hh: number }> = [];
       const blobs: Array<{ x: number; y: number; r: number; tx: number; ty: number; tint: RGBA | null }> = [];
+      let activeBox: Rect | null = null;
 
       for (const [index, state] of pills) {
         const box = shape(index, state.scale);
-        if (box) boxes.push({ cx: box.x + box.w / 2, cy: box.y + box.h / 2, hw: box.w / 2, hh: box.h / 2 });
+        if (box) {
+          boxes.push({ cx: box.x + box.w / 2, cy: box.y + box.h / 2, hw: box.w / 2, hh: box.h / 2 });
+          if (index === target) activeBox = box;
+        }
       }
       for (const drop of drops) {
         if (drop.state === "waiting") continue;
@@ -581,13 +530,17 @@ export function GooeyNav({
         });
       }
 
-      const settledPill = boxes.length === 1 && !blobs.length;
-      if (settledPill) {
-        const box = boxes[0];
-        overlay.style.clipPath = `path('${pillPath(box.cx - box.hw, box.cy - box.hh, box.hw * 2, box.hh * 2)}')`;
-      } else {
-        overlay.style.clipPath = `path('${trace(boxes, blobs, smooth) || "M0,0Z"}')`;
-      }
+      const clipBox =
+        activeBox ??
+        (boxes.length > 0
+          ? {
+              x: boxes[0].cx - boxes[0].hw,
+              y: boxes[0].cy - boxes[0].hh,
+              w: boxes[0].hw * 2,
+              h: boxes[0].hh * 2,
+            }
+          : null);
+      overlay.style.clipPath = `path('${(clipBox && pillPath(clipBox.x, clipBox.y, clipBox.w, clipBox.h)) || "M0,0Z"}')`;
       overlay.style.visibility = "visible";
 
       if (!pipeline || !gl) {
@@ -699,7 +652,7 @@ export function GooeyNav({
       }
 
       const zeta = reduced ? 1 : 1 - 0.72 * clamp01(s.wobble);
-      const omega = 26;
+      const omega = 34;
       const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
       const h = dt / steps;
       for (const [index, state] of pills) {

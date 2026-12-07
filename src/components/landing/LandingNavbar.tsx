@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -20,6 +20,12 @@ export function LandingNavbar() {
   const [loadingDemo, setLoadingDemo] = useState(false);
   const [activeNav, setActiveNav] = useState(0);
   const uiTheme = useUiTheme();
+
+  useEffect(() => {
+    router.prefetch("/login");
+    router.prefetch("/register");
+    router.prefetch("/app/people");
+  }, [router]);
 
   const launchDemo = async () => {
     setLoadingDemo(true);
@@ -57,10 +63,10 @@ export function LandingNavbar() {
             activeTextColor="#ffffff"
             size="sm"
             frame={true}
-            particleCount={12}
+            particleCount={8}
             spread={44}
-            animationTime={520}
-            timeVariance={240}
+            animationTime={240}
+            timeVariance={70}
             gooeyness={0.5}
             wobble={0.45}
             hoverEffect={true}

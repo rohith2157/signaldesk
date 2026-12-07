@@ -63,6 +63,10 @@ export function AppShell({
   );
 
   useEffect(() => {
+    NAV_ITEMS.forEach((i) => router.prefetch(i.href));
+  }, [router]);
+
+  useEffect(() => {
     fetch("/api/health")
       .then((r) => r.json())
       .then((d: { mailpit?: { ok?: boolean; cloudSandbox?: boolean }; cloudSandbox?: boolean }) => {
@@ -97,10 +101,10 @@ export function AppShell({
                 activeTextColor="#ffffff"
                 size="sm"
                 frame={false}
-                particleCount={14}
+                particleCount={8}
                 spread={48}
-                animationTime={550}
-                timeVariance={240}
+                animationTime={240}
+                timeVariance={70}
                 gooeyness={0.5}
                 wobble={0.45}
                 hoverEffect={true}

@@ -57,8 +57,8 @@ export function CardDealSection() {
       cards={CARDS}
       tint="#0032ff"
       tintInk="#ffffff"
-      curl={90}
-      length={2.3}
+      curl={75}
+      length={1.65}
       aspect={0.62}
       radius={24}
     >

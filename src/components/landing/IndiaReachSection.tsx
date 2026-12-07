@@ -67,8 +67,8 @@ export function IndiaReachSection() {
             },
             {
               icon: Mail,
-              title: "Mailpit Safe-Send",
-              detail: "Zero-risk local SMTP sandbox (:1025/:8025) with Day 7/14/21 RFC 2822 reply threading.",
+              title: "Cloud & Local Safe-Send",
+              detail: "Zero-risk Postgres Cloud Sandbox & Mailpit safety isolation with Day 7/14/21 RFC 2822 reply threading.",
             },
           ].map((card) => {
             const Icon = card.icon;

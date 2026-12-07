@@ -1,0 +1,161 @@
+PROOFR TECH INTERNSHIP | ASSIGNMENT SUBMISSION — COPY-PASTE ANSWERS
+================================================================================
+PRE-SUBMIT REMINDERS (DO NOT PASTE THIS BLOCK):
+1. Email check: Your resume has maheshwaramrohith2157@gmail.com; an earlier draft had maheshwarmrohith2157@gmail.com (missing "a"). Submit the exact email you originally applied with.
+2. Field 10: Import submission/METHODOLOGY_GOOGLE_DOC.html into Google Docs, set to public view, and paste the link.
+3. Field 17: Fill your honest exact hours spent.
+4. Fields 18-20: Fill your genuine personal show / protagonist answers.
+================================================================================
+
+[FIELD 1: Full name]
+--------------------------------------------------------------------------------
+Maheshwaram Rohith
+--------------------------------------------------------------------------------
+
+[FIELD 2: Email]
+--------------------------------------------------------------------------------
+maheshwaramrohith2157@gmail.com
+--------------------------------------------------------------------------------
+(Note: Double-check against maheshwarmrohith2157@gmail.com from your earlier pasted draft so it matches your original Proofr application email.)
+
+[FIELD 3: Phone / WhatsApp number]
+--------------------------------------------------------------------------------
++91 83330 35340
+--------------------------------------------------------------------------------
+
+[FIELD 4: College / university]
+--------------------------------------------------------------------------------
+Anurag University
+--------------------------------------------------------------------------------
+
+[FIELD 5: Year of study or graduation year]
+--------------------------------------------------------------------------------
+2028
+--------------------------------------------------------------------------------
+
+[FIELD 6: LinkedIn profile URL]
+--------------------------------------------------------------------------------
+https://www.linkedin.com/in/rohith-maheshwaram-b2777531a/
+--------------------------------------------------------------------------------
+
+[FIELD 7: GitHub profile URL]
+--------------------------------------------------------------------------------
+https://github.com/rohith2157
+--------------------------------------------------------------------------------
+
+[FIELD 8: Link to your tool]
+--------------------------------------------------------------------------------
+https://signaldesk-brown.vercel.app
+--------------------------------------------------------------------------------
+
+[FIELD 9: GitHub repository link]
+--------------------------------------------------------------------------------
+https://github.com/rohith2157/signaldesk
+--------------------------------------------------------------------------------
+
+[FIELD 10: Link to your methodology Doc]
+--------------------------------------------------------------------------------
+[PASTE PUBLIC GOOGLE DOC LINK AFTER IMPORTING submission/METHODOLOGY_GOOGLE_DOC.html]
+--------------------------------------------------------------------------------
+
+[FIELD 11: Startup database (sourcing, live discovery, selection rubric, counts)]
+--------------------------------------------------------------------------------
+SignalDesk's startup directory is stored in PostgreSQL 18.1 (Startup & Founder models in prisma/schema.prisma) and combines a curated Indian startup seed with two live discovery pipelines:
+
+1. Curated Baseline (src/lib/startup-sync.ts): Contains 34 curated real Indian startups and 48 curated real Indian founders (CURATED_INDIAN_STARTUPS) across DevTools, AI/Infra, FinTech, SaaS, Consumer, and DeepTech (including Keploy, Composio, HyperVerge, Dyte, Testsigma, Portkey, VideoSDK, PlayShifu, Sarvam AI, Bolna AI, Smallest.ai, Setu, Juspay, Yellow.ai, Appsmith, Groww, Zepto, Hasura, Neysa, 100ms, Sprinto, Dodo Payments, Krutrim, Ultrahuman, Smallcase, Razorpay, Postman, BrowserStack, Ather Energy, DevRev, Darwinbox, Ozonetel, Kodo, and Pixis). Zero synthetic or placeholder startups exist; syncIndianStartups explicitly purges legacy placeholder slugs.
+
+2. Live Ecosystem Sync (src/lib/startup-sync.ts): Queries Y Combinator OSS India (yc-oss.github.io/api/companies/all.json, filtering India/Bengaluru/Mumbai/Hyderabad/Delhi/Gurugram) and Hacker News Algolia (hn.algolia.com/api/v1/search), deduplicating by normalized root domain. In our verified BENCHMARK_REPORT.md database (mapped_india), this yielded 50 real Indian startups (34 curated + 16 live yc-oss/api India startups), 64 real founders, 80 canonical entities, and 6 email templates.
+
+3. Real-Time Per-Candidate Discovery (src/lib/live-discovery.ts): On every resume upload (POST /api/profile/resume), discoverLiveStartupsForCandidate queries Hacker News Algolia (search_by_date) and GitHub Search (api.github.com/search/repositories) in parallel (1,500 ms timeout each) using the candidate's actual city and top niche tech/skill, filters out social/aggregator domains (BLOCKED_DISCOVERY_DOMAINS), deduplicates against existing Startup.domain rows, computes 3-facet 384-d embeddings, and persists up to 4 fresh live startups.
+
+4. Selection Rubric: Prioritizes Pre-Seed, Seed, and Series A startups (STAGE_PROPENSITY: PRE_SEED 1.0, SEED 1.0, SERIES_A 0.85, BOOTSTRAPPED 0.8, SERIES_B_PLUS 0.5, GROWTH 0.25) with active isHiringSignal and seniorityTier === 1 decision-makers (Co-Founders/CEOs/CTOs), while collapsing growth/decacorn executives (isExecutiveHidden) behind an explicit UI toggle. Every record stores sourceName, sourceBadges, sourceUrl, and normalized Indian canonical entities (src/lib/canonical-entities.ts) with routine skills (Python, React, SQL, AWS, etc.) excluded from rarity scoring.
+--------------------------------------------------------------------------------
+
+[FIELD 12: Founder email finding & verification + cost per 1,000 founders]
+--------------------------------------------------------------------------------
+SignalDesk uses a 5-stage, zero-paid-API waterfall in src/lib/email-verifier.ts (POST /api/email-verify):
+
+- Stage 0 (GitHub Commit Patch): For founders with a githubHandle, runs a 2-step lookup in parallel with DNS MX (1,200 ms timeout): fetches public PushEvents (api.github.com/users/{handle}/events/public), reads the commit .patch, and extracts real author emails while rejecting noreply.github.com and disposable addresses (GITHUB_COMMIT_VERIFIED, confidence 94-98).
+- Stage 1 (Local Hygiene, <1 ms): Checks against the CC0-1.0 disposable-email-domains dataset (blocking DISPOSABLE domains) and flags role prefixes (info@, support@, hello@, careers@, jobs@, hr@, admin@, etc.).
+- Stage 2 (DNS MX Lookup): Resolves MX records via node:dns/promises resolveMx (1,200 ms timeout) sorted by priority and detects the mail provider (Google Workspace, Zoho Mail, Microsoft 365, ImprovMX, Proton Mail, Amazon SES). Missing MX returns INVALID_DOMAIN.
+- Stage 3 (Indian Founder Pattern Ranker): Prefers GitHub commit or curated public emails first; otherwise generates stage-ordered permutations against Startup.domain ({first}@{domain} first for Pre-Seed/Seed/Series A teams, followed by {first}.{last}@{domain}, {f}{last}@{domain}, {f}.{last}@{domain}, {first}{l}@{domain}).
+- Stage 4/5 (TCP Port 25 RCPT TO + Catch-All Probe with Honest Fallback): Attempts a raw node:net TCP Port 25 handshake (HELO -> MAIL FROM -> RCPT TO -> QUIT, never DATA, 800 ms timeout) plus a 700 ms catch-all check on a nonexistent address (SMTP_VERIFIED = 95, CATCH_ALL = 78, INVALID = 25). Because outbound Port 25 is blocked on consumer ISPs and cloud/serverless environments like Vercel, AWS, and GCP, the verifier never fakes green checkmarks—it catches the unreachable socket and falls back honestly to MX_VERIFIED_PATTERN (confidence 86 for Google Workspace/Zoho Mail, 80 for other valid MX, 90 for curated public emails, 95 for GitHub commit emails), caching Startup.mxHost and Startup.isCatchAllDomain in PostgreSQL across co-founders.
+
+Cost per 1,000 Founders & Scaling:
+- Current Cost (Local & Vercel/MX+GitHub Mode): $0.00 / 1,000 founders (costUsd: 0.0 returned by POST /api/email-verify), compared to $3.90-$12.90/1,000 for commercial verifiers (MillionVerifier/ZeroBounce/Hunter) or $49-$185+/1,000 for Apollo/Clay.
+- Scaling Cost: Running the same Node TCP Port 25 RCPT TO probe on a dedicated Port-25-open VPS with clean rDNS/PTR (e.g., Hetzner CX22 at EUR 3.79/mo or Contabo at $5.28/mo) costs ~$0.50-$6.00 / 1,000 founders amortized, with domain-level MX/catch-all caching in PostgreSQL avoiding duplicate probes across co-founders.
+--------------------------------------------------------------------------------
+
+[FIELD 13: AI tools used & how]
+--------------------------------------------------------------------------------
+1. Antigravity: Used during development as my AI engineering & research agent to design the system architecture, implement the Next.js 15 / Prisma / PostgreSQL 18 stack, run the 4-run benchmark suite (scripts/benchmark-resumes.ts), and audit Chrome headless E2E & Mailpit MIME threading.
+
+2. Ollama qwen2.5:3b-instruct (2.1 GB Q4_K_M local model at 127.0.0.1:11434/api/chat):
+   - Resume Fact Extraction (src/lib/ai/extract-profile.ts): Runs with format: "json", temperature: 0, keep_alive: "15m", and a 45s timeout. Prior to inference, scrubPiiForLlm redacts Indian phone numbers, PAN, and Aadhaar IDs (OWASP LLM02), fences resume text in <untrusted_context> tags, and validates every LLM output field against the source corpus via isGroundedInText.
+   - Grounded [ai.connection] Bridge Synthesis (src/lib/ai/draft-generator.ts): Constrained to generating ONE 15-28 word peer-engineer bridge sentence in JSON ({"aiConnection": "..."}, temperature: 0.2) from verified matched ties and resume/startup facts. Every output passes auditConnectionSentence (11-36 words, FActScore-style proper-noun/metric whitelist against groundingCorpus, and SLOP_REGEX banning "!", em-dashes, "delve", "synergy", "leverage", etc.), with 1 automatic audit-guided retry. Verified in BENCHMARK_REPORT.md Run 2: 9/10 live OLLAMA drafts (5/5 Rohith, 4/5 Dheeraj + 1 fail-closed fallback) with 100% FActScore & Anti-Slop pass rates.
+
+3. Deterministic Extractors & Fail-Closed Fallbacks:
+   - extractCandidateProfile runs a deterministic regex + spaced-header normalizer + canonical-entity matcher in <45 ms (43.65 ms Rohith, 6.76 ms Dheeraj) for instant resume onboarding (skipOllama: true) and offline fallback.
+   - buildDeterministicBridge generates slot-filled [ai.connection] sentences in 2.36-3.85 ms when Ollama is offline or fails audit, guaranteeing 0% hallucinated claims.
+
+4. Local Dense Embeddings (@huggingface/transformers + Xenova/bge-small-en-v1.5, q8, 384-d ONNX):
+   - src/lib/embeddings.ts computes 384-d L2-normalized vectors across 4 fields (vecCombined, vecTechnical, vecDomain, vecPersonal) locally (1,729.71 ms cold warmup, 137.04 ms warm 3-facet in BENCHMARK_REPORT.md), powering 3-facet dotCosine similarity (0.5*technical + 0.3*domain + 0.2*personal) in src/lib/matcher.ts alongside IDF rarity overlap, lexical BM25-proxy, hiring intent, stage propensity, and RRF(k=60), with a deterministic 384-d feature-hashing fallback (deterministicEmbed384) for serverless/Vercel deployments.
+--------------------------------------------------------------------------------
+
+[FIELD 14: Tech stack]
+--------------------------------------------------------------------------------
+- Frontend & Framework: Next.js 15.5.29 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5 (@tailwindcss/postcss), Lucide React 1.88.0, @tanstack/react-table 9.3.1 + @tanstack/react-virtual 3.14.32, @dnd-kit/core 6.3.1 + @dnd-kit/sortable 10.0.0, @tiptap/react + @tiptap/starter-kit 3.35.2.
+- Backend, Auth & Parsing: 22 typed Next.js API Route Handlers (runtime = "nodejs") + 17 pages, zod 4.6.7, node:crypto (scryptSync + timingSafeEqual + HMAC-SHA256 mapped_session cookies), unpdf 3.0.0, fast-xml-parser 5.12.1, fuse.js 7.5.0, robots-parser 3.1.2.
+- Database & ORM: PostgreSQL 18.1 (pg_trgm, unaccent, citext extensions) + Prisma ORM 6.19.3 (13 models: CanonicalEntity, User, UserProfile, Startup, Founder, MatchResult, EmailTemplate, EmailDraft, OutreachEvent, PastChatEntry, Meeting, UsageLedger, SuppressedEmail).
+- AI, Embeddings & Background Worker: @huggingface/transformers 4.3.2 (onnxruntime-node, Xenova/bge-small-en-v1.5 384-d), Ollama qwen2.5:3b-instruct, tsx 4.23.15 + concurrently 10.1.0 running src/worker/scheduler.ts (PostgreSQL FOR UPDATE SKIP LOCKED job claiming, 09:30-17:30 IST jittered outbox, Day 7/14/21 RFC 2822 threaded follow-ups).
+- Email & Deployment: node:dns/promises + node:net + disposable-email-domains 1.0.62, nodemailer 10.6.4, Mailpit (127.0.0.1:1025 SMTP / :8025 Web UI via docker-compose.yml + PostgreSQL Cloud Safe-Send Sandbox fallback on Vercel), deployed on Vercel (vercel.json: sin1 Singapore region, maxDuration: 30 on /api/profile/resume and /api/startups/sync).
+--------------------------------------------------------------------------------
+
+[FIELD 15: Future vision as founder]
+--------------------------------------------------------------------------------
+My goal as a founder is to build high-trust, zero-bloat AI and developer infrastructure where verification, determinism, and unit economics are first-class engineering constraints rather than afterthoughts. Across projects like SignalDesk (zero-API-cost grounded founder outreach), BugZero (deterministic ~15 ms self-healing QA selectors before calling a VLM), and CodeVocado (LoRA-tuned local Phi-3 + RAG for MSMEs), the thread I care about most is replacing expensive, hallucination-prone SaaS wrappers with hybrid systems: deterministic pipelines and compact local models doing 90% of the heavy lifting, with strict audit gates on every generative step. Long-term, I want to build and scale products that give students, indie builders, and lean engineering teams across India and globally enterprise-grade leverage at near-zero marginal cost.
+--------------------------------------------------------------------------------
+
+[FIELD 16: Portfolio / links]
+--------------------------------------------------------------------------------
+Portfolio Website: https://rohithprofile.github.io/
+GitHub Profile: https://github.com/rohith2157
+SignalDesk Repository: https://github.com/rohith2157/signaldesk
+Live SignalDesk App: https://signaldesk-brown.vercel.app
+Hugging Face: https://huggingface.co/rohith2157
+X (Twitter): https://x.com/MaheshwaramRhit
+Instagram: https://www.instagram.com/ro_0hittt/
+
+Selected Verified Projects (from Resume):
+- BugZero — Autonomous QA Platform (React, Express, FastAPI, Playwright, PostgreSQL, Redis, Neo4j): 6-agent zero-script QA crawler running accessibility (axe-core, WCAG 2.1), Core Web Vitals, visual-regression, and functional audits in a single pass, with ~15 ms deterministic self-healing selectors at $0 LLM cost and optional NVIDIA Eagle2-2B VLM on HF ZeroGPU.
+- Veritas — Document Originality Platform (React 19, Spring Boot 3 / Java 21, FastAPI, PostgreSQL): Microservice classroom plagiarism detector using n-gram winnowing fingerprints, matrix similarity, and a side-by-side diff inspector.
+- WasteVision AI (TensorFlow, MobileNetV2, TFLite, OpenCV, Streamlit): Two-phase transfer learning on MobileNetV2 achieving 93.4% accuracy across 7 waste classes, deployed as a 10 MB TFLite model at 30+ FPS.
+- Hospital WhatsApp Automation (React, Vite, Flask, n8n, Meta WhatsApp Business API, PostgreSQL): Automated patient booking, rescheduling, and 24-hour reminders via n8n webhook -> Flask state machine -> PostgreSQL.
+- AI Diabetes Risk Predictor (React/TypeScript, Flask, Supabase, scikit-learn — Live on Vercel): Random Forest + Logistic Regression ensemble (73.9% accuracy on 768 patient records, <3s end-to-end).
+- Experience: CodeVocado AI/ML Intern (Oct 2025 - Jan 2026: LoRA-fine-tuned Microsoft Phi-3 via Ollama + RAG for MSMEs, 5 languages, JWT multi-role auth) & Viswam AI — Summer of AI (Meta x Swecha x IIIT Hyderabad, 2025).
+--------------------------------------------------------------------------------
+
+[FIELD 17: Approximate hours spent]
+--------------------------------------------------------------------------------
+[FILL YOUR EXACT HOURS — verify honestly before submitting]
+--------------------------------------------------------------------------------
+
+[FIELD 18: What is a show you like?]
+--------------------------------------------------------------------------------
+[FILL YOUR OWN PERSONAL SHOW / PROTAGONIST]
+--------------------------------------------------------------------------------
+
+[FIELD 19: Who is your favourite protagonist?]
+--------------------------------------------------------------------------------
+[FILL YOUR OWN PERSONAL SHOW / PROTAGONIST]
+--------------------------------------------------------------------------------
+
+[FIELD 20: Your top three shows?]
+--------------------------------------------------------------------------------
+[FILL YOUR OWN PERSONAL SHOW / PROTAGONIST]
+--------------------------------------------------------------------------------
+
+[FIELD 21: Anything else?]
+--------------------------------------------------------------------------------
+SignalDesk is live at https://signaldesk-brown.vercel.app (GitHub: https://github.com/rohith2157/signaldesk), and every benchmark in BENCHMARK_REPORT.md was verified end-to-end against real Indian startups and founders: 0 TypeScript errors, clean Next.js 15 production build, 20/20 atomic FOR UPDATE SKIP LOCKED worker claims in 662.56 ms (0 duplicates), 100% FActScore & Anti-Slop pass rates across deterministic and live Ollama qwen2.5:3b-instruct runs, and $0.00/1,000 founder email verification. Excited to bring this same first-principles execution speed to Proofr.
+--------------------------------------------------------------------------------

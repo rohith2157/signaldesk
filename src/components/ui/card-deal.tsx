@@ -22,7 +22,7 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24;
+const SEG = 10;
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -122,7 +122,7 @@ export function CardDeal({
   columns = 2,
   aspect = 0.62,
   radius = 24,
-  length = 2.3,
+  length = 1.65,
   tint = "#0032ff",
   tintInk = "#ffffff",
   curl = 90,
@@ -215,7 +215,7 @@ export function CardDeal({
       const target = reduced
         ? 1
         : clamp(-rect.top / Math.max(1, rect.height - H));
-      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 9));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 14));
       pane.style.setProperty("--p", P.toFixed(4));
 
       const START = 0.03;
@@ -253,7 +253,7 @@ export function CardDeal({
         const bend = reduced ? 0 : curl * (1 - t) ** 1.25;
         const inner = bend / HALF;
         const outer = (bend * 0.08) / HALF;
-        const flat = bend < 0.8;
+        const flat = bend < 1.5;
         (el.children[0] as HTMLElement).style.visibility = flat ? "hidden" : "";
         (el.children[1] as HTMLElement).style.visibility = flat ? "" : "hidden";
         el.style.setProperty("--r", (s < 0 ? inner : outer).toFixed(3));
@@ -276,7 +276,7 @@ export function CardDeal({
       });
       pane.style.setProperty("--form", landed.toFixed(3));
 
-      const k = 1 - Math.exp(-dt * 7);
+      const k = 1 - Math.exp(-dt * 12);
       glow.x += (glow.tx - glow.x) * k;
       glow.y += (glow.ty - glow.y) * k;
       light.style.setProperty("--gx", `${(W / 2 + glow.x).toFixed(1)}px`);

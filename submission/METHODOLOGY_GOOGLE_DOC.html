@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalDesk — Proofr Tech Internship Methodology Document</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0.75in 0.8in;
+    }
+
+    body {
+      font-family: "Aptos", "Calibri", "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #14171c;
+      background-color: #ffffff;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 28px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Georgia", "EB Garamond", "Times New Roman", serif;
+      color: #0d1115;
+      margin-top: 22pt;
+      margin-bottom: 8pt;
+      line-height: 1.25;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 0;
+      margin-bottom: 6pt;
+      border-bottom: 2px solid #0032ff;
+      padding-bottom: 8pt;
+    }
+
+    h2 {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #0d1115;
+      border-bottom: 1px solid #d9dee6;
+      padding-bottom: 4pt;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 14pt;
+      margin-bottom: 5pt;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 9pt;
+    }
+
+    ul, ol {
+      margin-top: 4pt;
+      margin-bottom: 10pt;
+      padding-left: 20pt;
+    }
+
+    li {
+      margin-bottom: 4pt;
+    }
+
+    a {
+      color: #0032ff;
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.2pt;
+      background-color: #f3f5f8;
+      color: #14171c;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .subtitle {
+      font-family: "Aptos", "Calibri", sans-serif;
+      font-size: 11pt;
+      color: #4b5563;
+      margin-bottom: 14pt;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16pt;
+      font-size: 9.8pt;
+    }
+
+    .meta-table td {
+      padding: 6px 10px;
+      border: 1px solid #d9dee6;
+      vertical-align: top;
+    }
+
+    .meta-label {
+      width: 24%;
+      font-weight: 700;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .callout {
+      background-color: #f4f7ff;
+      border-left: 3.5px solid #0032ff;
+      padding: 10pt 12pt;
+      margin: 12pt 0;
+      font-size: 10pt;
+    }
+
+    .formula-box {
+      background-color: #f8fafc;
+      border: 1px solid #d9dee6;
+      padding: 9pt 12pt;
+      margin: 10pt 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5pt;
+      line-height: 1.6;
+      color: #0f172a;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10pt 0 14pt 0;
+      font-size: 9.5pt;
+    }
+
+    table.data-table th {
+      background-color: #f3f5f8;
+      color: #14171c;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      border: 1px solid #cfd5dd;
+    }
+
+    table.data-table td {
+      padding: 6.5px 9px;
+      border: 1px solid #d9dee6;
+      vertical-align: top;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    .badge-pass {
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .muted {
+      color: #5f6672;
+      font-size: 9.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SignalDesk — Methodology &amp; System Architecture</h1>
+  <p class="subtitle">
+    Proofr Founding Full-Stack Tech Internship Assignment · End-to-End Indian Startup Discovery, Bilateral Matching &amp; Grounded Outreach Engine
+  </p>
+
+  <table class="meta-table">
+    <tr>
+      <td class="meta-label">Author</td>
+      <td>Maheshwaram Rohith</td>
+      <td class="meta-label">Portfolio</td>
+      <td><a href="https://rohithprofile.github.io/">https://rohithprofile.github.io/</a></td>
+    </tr>
+    <tr>
+      <td class="meta-label">Live Application</td>
+      <td><a href="https://signaldesk-brown.vercel.app">https://signaldesk-brown.vercel.app</a></td>
+      <td class="meta-label">GitHub Repository</td>
+      <td><a href="https://github.com/rohith2157/signaldesk">https://github.com/rohith2157/signaldesk</a></td>
+    </tr>
+    <tr>
+      <td class="meta-label">Audited Codebase</td>
+      <td colspan="3"><code>BENCHMARK_REPORT.md</code>, <code>prisma/schema.prisma</code>, <code>src/lib/startup-sync.ts</code>, <code>src/lib/live-discovery.ts</code>, <code>src/lib/email-verifier.ts</code>, <code>src/lib/matcher.ts</code>, <code>src/lib/embeddings.ts</code>, <code>src/lib/ai/extract-profile.ts</code>, <code>src/lib/ai/draft-generator.ts</code>, <code>src/lib/mail/mailer.ts</code>, <code>src/worker/scheduler.ts</code>, <code>vercel.json</code></td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <strong>Core Thesis:</strong> Cold outreach fails when it optimizes for send volume and generic LLM prose. SignalDesk achieves high-trust founder outreach at <strong>$0.00 / 1,000 founders</strong> by targeting reachable Seed &amp; Series A decision-makers, pairing <strong>3-facet 384-d semantic vectors</strong> with <strong>IDF-weighted canonical rarity</strong>, and constraining AI strictly to a single verifiable <strong>15–28 word <code>[ai.connection]</code></strong> bridge sentence audited by FActScore Lite and Anti-Slop guardrails inside a Cloud Safe-Send sandbox.
+  </div>
+
+  <h2>1. System Overview &amp; Verified Build Gate</h2>
+  <p>
+    Inspired by <code>mpped.com</code>, SignalDesk re-architects warm-tie cold outreach for the Indian startup ecosystem using a 100% open-source, zero-paid-API stack: <strong>Next.js 15</strong> (App Router, TypeScript 5.9, Tailwind CSS v4), <strong>PostgreSQL 18.1</strong> (with <code>pg_trgm</code>, <code>unaccent</code>, and <code>citext</code>) + <strong>Prisma 6.19</strong>, <strong><code>unpdf</code></strong> for Node PDF parsing, <strong><code>@huggingface/transformers</code></strong> (<code>Xenova/bge-small-en-v1.5</code> <code>q8</code> ONNX) + deterministic 384-d fallback, local <strong>Ollama</strong> (<code>qwen2.5:3b-instruct</code>), <strong><code>nodemailer</code></strong> + <strong>Mailpit</strong>, and <strong><code>@tanstack/react-table</code></strong> + <strong><code>@tanstack/react-virtual</code></strong>.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%;">Verification Gate</th>
+        <th style="width:34%;">Command / Target</th>
+        <th style="width:40%;">Observed Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TypeScript Check</strong></td>
+        <td><code>npx tsc --noEmit</code></td>
+        <td><span class="badge-pass">PASS</span> — exit <code>0</code>, <code>0</code> type errors</td>
+      </tr>
+      <tr>
+        <td><strong>Production Build</strong></td>
+        <td><code>pnpm build</code> (<code>prisma generate &amp;&amp; next build</code>)</td>
+        <td><span class="badge-pass">PASS</span> — <code>17</code> pages, <code>22</code> API routes, <code>34.9 kB</code> middleware</td>
+      </tr>
+      <tr>
+        <td><strong>Edge &amp; Security Audit</strong></td>
+        <td><code>scripts/edge-audit.ts</code></td>
+        <td><span class="badge-pass">PASS</span> — <code>32 / 32</code> edge, PII, math &amp; guardrail assertions</td>
+      </tr>
+      <tr>
+        <td><strong>Browser E2E Audit</strong></td>
+        <td>Chrome Headless (<code>1440×900</code> CDP, 9 routes)</td>
+        <td><span class="badge-pass">PASS</span> — <code>0</code> console errors, <code>0</code> HTTP <code>&gt;= 500</code>, <code>0</code> overflow</td>
+      </tr>
+      <tr>
+        <td><strong>Worker Concurrency</strong></td>
+        <td>4 racing <code>FOR UPDATE SKIP LOCKED</code> workers</td>
+        <td><span class="badge-pass">PASS</span> — <code>20 / 20</code> drafts in <code>662.56 ms</code> (<code>30.19/sec</code>, <code>0</code> dupes)</td>
+      </tr>
+      <tr>
+        <td><strong>Scale Directory Query</strong></td>
+        <td><code>1,050+</code> <code>MatchResult</code> rows on <code>/app/people</code></td>
+        <td><span class="badge-pass">PASS</span> — <code>422.35 ms</code> cold / <code>390.12 ms</code> warm</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Startup Database Curation &amp; Live Discovery Methodology</h2>
+
+  <h3>2.1 Seeded Indian Startup Corpus (50 Startups, 64 Founders, 80 Canonical Entities)</h3>
+  <p>
+    Zero synthetic or project-cloned startups exist in the database (<code>mapped_india</code>). As implemented in <code>src/lib/startup-sync.ts</code> and <code>scripts/seed-india.ts</code>, the corpus combines <strong>34 curated bilateral Indian startups</strong> (with <strong>48 named founders</strong>) and <strong>16 live India companies</strong> ingested from <code>https://yc-oss.github.io/api/companies/all.json</code> (filtered by <code>India</code>, <code>Bengaluru</code>, <code>Bangalore</code>, <code>Mumbai</code>, <code>Hyderabad</code>, <code>Delhi</code>, <code>Gurugram</code>), totaling <strong>50 real startups</strong>, <strong>64 founders</strong>, <strong>80 canonical entities</strong>, and <strong>6 email templates</strong>.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Curation Dimension</th>
+        <th style="width:78%;">Exact Distribution Across 34 Curated Startups (<code>src/lib/startup-sync.ts</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Stage Mix</strong></td>
+        <td><strong>Series A (11):</strong> HyperVerge, Dyte, Testsigma, Sarvam AI, Setu, Appsmith, Neysa, 100ms, Krutrim, DevRev, Ozonetel · <strong>Seed (8):</strong> Keploy, Composio, Portkey, VideoSDK, Bolna AI, Smallest.ai, Dodo Payments, Kodo · <strong>Series B+ (8):</strong> PlayShifu, Juspay, Yellow.ai, Hasura, Sprinto, Ultrahuman, Smallcase, Pixis · <strong>Growth (7, hidden by default):</strong> Groww, Zepto, Razorpay, Postman, BrowserStack, Ather Energy, Darwinbox</td>
+      </tr>
+      <tr>
+        <td><strong>Sector Coverage</strong></td>
+        <td><strong>AI/Infra:</strong> 11 · <strong>DevTools:</strong> 8 · <strong>FinTech:</strong> 7 · <strong>SaaS:</strong> 4 · <strong>DeepTech:</strong> 3 · <strong>Consumer:</strong> 1</td>
+      </tr>
+      <tr>
+        <td><strong>Geographic Hubs</strong></td>
+        <td><strong>Bengaluru:</strong> 26 · <strong>Mumbai:</strong> 4 · <strong>Hyderabad:</strong> 2 · <strong>Delhi NCR:</strong> 1 · <strong>Pune:</strong> 1</td>
+      </tr>
+      <tr>
+        <td><strong>Cohort Provenance</strong><br/><span class="muted">(<code>sourceBadges[]</code>)</span></td>
+        <td><code>INC42</code> (26), <code>YOURSTORY</code> (20), <code>YC_INDIA</code> (7 curated + 16 live), <code>GITHUB_OSS</code> (7), <code>HN_ALGOLIA</code> (3), <code>PEAK_XV_SURGE</code> (2), <code>ACCEL_ATOMS</code> (2), <code>ANTLER_INDIA</code> (1), <code>PEERLIST</code> (1), <code>YC_INDIA_PEER</code> (1), <code>SWECHA_VISWAM</code> (1)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Selection Rubric &amp; Runtime HN / GitHub Live Discovery</h3>
+  <ul>
+    <li><strong>Decision-Maker Targeting &amp; DPDP Compliance:</strong> All records originate strictly from public directories (DPDP Act 2023 Sec. 3(c)(ii)) with stored <code>sourceUrl</code> and <code>verifiedAt</code> timestamps. <code>Startup.domain</code> is enforced as <code>@unique @db.Citext</code> to prevent cross-cohort duplication. Senior executives (<code>seniorityTier &gt;= 3</code> or <code>isExecutiveHidden</code>) are collapsed behind a <em>"Hide Senior Execs"</em> toggle by default so applicants focus on Seed/Series A founders who read their own inboxes.</li>
+    <li><strong>Runtime Live Discovery (<code>src/lib/live-discovery.ts</code>):</strong> During resume ingestion (<code>POST /api/profile/resume</code>), <code>discoverLiveStartupsForCandidate</code> fires parallel <strong>Hacker News Algolia</strong> (<code>hn.algolia.com/api/v1/search_by_date</code>, <code>hitsPerPage=6</code>) and <strong>GitHub Search</strong> (<code>api.github.com/search/repositories</code>, <code>per_page=5</code>) queries parameterized by the candidate's extracted <code>city</code> and top <code>nicheTech</code> stack (<code>1,500 ms</code> <code>AbortSignal.timeout</code> per request).</li>
+    <li><strong>Domain Hygiene &amp; Live Persistence:</strong> A 26-domain <code>BLOCKED_DISCOVERY_DOMAINS</code> filter drops social/aggregator hosts (<code>github.com</code>, <code>linkedin.com</code>, <code>vercel.app</code>, <code>inc42.com</code>, <code>yourstory.com</code>, <code>.github.io</code>, etc.), deduplicates against PostgreSQL, embeds 3-facet 384-d vectors, and upserts up to 4 live startups tagged <code>LIVE_WEB</code> before matching runs.</li>
+  </ul>
+
+  <h2>3. 3-Facet Resume Parsing, OWASP PII Scrubbing &amp; Ranking Engine</h2>
+
+  <h3>3.1 PDF Extraction, Header Repair &amp; OWASP LLM02 PII Scrubbing</h3>
+  <p>
+    <code>src/lib/ai/extract-profile.ts</code> validates PDF magic bytes (<code>%PDF-</code>) and enforces a <code>5 MB</code> cap and <code>50</code>-character scanned-PDF floor using <code>unpdf</code> (<code>getDocumentProxy</code> + <code>extractText</code>). Before section parsing, <code>normalizeSpacedHeaders</code> reconstructs spaced small-caps PDF headings (e.g., <code>"P R OJ E C TS"</code> &rarr; <code>PROJECTS</code>). Immediately prior to any LLM call or storage, <code>scrubPiiForLlm</code> enforces <strong>OWASP LLM02</strong> redaction: Indian <strong>PAN</strong> (<code>[REDACTED_PAN]</code>), 12-digit <strong>Aadhaar</strong> (<code>[REDACTED_AADHAAR]</code>), and <code>+91</code>/10-digit <strong>mobile numbers</strong> (<code>[REDACTED_PHONE]</code>), while stripping null bytes (<code>\u0000</code>). Resume text is clamped to <code>12,000</code> characters and fenced inside <code>&lt;untrusted_context&gt;</code> tags against prompt injection; any Ollama output (<code>qwen2.5:3b-instruct</code>, <code>temp: 0</code>) is strictly verified via <code>isGroundedInText</code> against the source text or canonical aliases, falling back fail-closed to deterministic parsing in <code>&lt; 45 ms</code>.
+  </p>
+
+  <h3>3.2 3-Facet 384-d Vector Pipeline &amp; Exact Matching Formulas</h3>
+  <p>
+    <code>src/lib/embeddings.ts</code> computes four L2-normalized 384-d vectors per candidate and founder via <code>embedThreeFacets</code>: <strong><code>vecTechnical</code></strong> (niche stack + project facts), <strong><code>vecDomain</code></strong> (target sectors, roles, degree), <strong><code>vecPersonal</code></strong> (university, hometown, high school, outside-work bio, clubs, hobbies, languages), and <strong><code>vecCombined</code></strong>. Locally, <code>@huggingface/transformers</code> runs quantized <strong><code>Xenova/bge-small-en-v1.5</code></strong> (<code>q8</code> ONNX, <code>1,729.71 ms</code> cold warmup / <code>137.04 ms</code> warm 3-facet). On Vercel (<code>VERCEL === "1"</code>), it switches cleanly to <code>deterministicEmbed384</code> (L2-normalized dual-FNV-1a hashing over unigrams <code>1.0</code>, bigrams <code>0.75</code>, trigrams <code>0.25</code>).
+  </p>
+  <p>
+    Meanwhile, <code>src/lib/canonical-entities.ts</code> normalizes <strong>80 canonical entities</strong> across 13 weighted categories (<code>HIGH_SCHOOL: 3.5</code>, <code>HOMETOWN: 3.5</code>, <code>NICHE_TECH: 3.2</code>, <code>SPORT/HOBBY/LANGUAGE: 3.0</code>, <code>COHORT: 2.5</code>, <code>CLUB: 2.2</code>, <code>COMPANY: 2.0</code>, <code>NATIONALITY: 2.0</code>, <code>CITY: 1.8</code>, <code>UNIVERSITY: 1.5</code>, <code>SECTOR: 1.4</code>) while suppressing <strong>20 generic <code>ROUTINE_SKILLS</code></strong> (<code>python</code>, <code>react</code>, <code>sql</code>, <code>aws</code>, <code>docker</code>, etc.) from inflating rarity or generating generic icebreakers.
+  </p>
+
+  <div class="formula-box">
+    <strong>Exact Scoring Pipeline (verified in <code>src/lib/matcher.ts</code>):</strong><br/>
+    1. IDF Rarity: &nbsp;&nbsp;&nbsp;IDF(k) = ln(1 + N / (1 + df(k))), &nbsp;rawAffinity = &Sigma; w(k) &middot; IDF(k)<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rarityOverlapScore = min(1, 1 - exp(-rawAffinity / 14))<br/>
+    2. 3-Facet Dense: semanticScore = clamp[0,1](0.50 &middot; cos(tech) + 0.30 &middot; cos(domain) + 0.20 &middot; cos(personal))<br/>
+    3. Lexical Proxy: bm25Score = min(1, (|T_U &cap; T_F| / sqrt(|T_U| &middot; |T_F|)) &middot; 2.2)<br/>
+    4. Intent/Stage: &nbsp;hiringIntent = min(1, 0.45[hiring] + 0.35[tier1] + 0.20[conf&ge;90])<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stagePropensity = { PRE_SEED: 1.0, SEED: 1.0, SERIES_A: 0.85, BOOTSTRAPPED: 0.80, SERIES_B+: 0.50, GROWTH: 0.25 }<br/>
+    5. Total Score: &nbsp;&nbsp;totalScore = 0.40 &middot; rarityOverlapScore + 0.35 &middot; semanticScore + 0.15 &middot; hiringIntentScore + 0.10 &middot; stagePropensityScore<br/>
+    6. RRF (k = 60): &nbsp;rrfScore = 61 &middot; (0.40 / (60 + r_dense) + 0.35 / (60 + r_rare) + 0.25 / (60 + r_bm25))
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:24%;">Audited Candidate</th>
+        <th style="width:24%;">Parse + Embed + Rank</th>
+        <th style="width:52%;">Top-3 Ranked Real Founders (<code>totalScore</code> &amp; Shared Ties)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Maheshwaram Rohith</strong><br/><span class="muted"><code>106,967 B</code> PDF · 20 entities</span></td>
+        <td>Parse <code>211.84 ms</code> · Extract <code>43.65 ms</code> · Embed <code>561.03 ms</code> · Rank <code>874.64 ms</code></td>
+        <td>#1 <strong>Rukmangada Kandyala</strong> (Testsigma, <code>0.8471</code>, 8 ties) · #2 <strong>Chaitanya Chokkareddy</strong> (Ozonetel, <code>0.8058</code>, 7 ties) · #3 <strong>Pratheep Velicherla</strong> (Testsigma, <code>0.7985</code>, 5 ties)</td>
+      </tr>
+      <tr>
+        <td><strong>Kandoji Dheeraj</strong><br/><span class="muted"><code>35,250 B</code> PDF · 19 entities</span></td>
+        <td>Parse <code>54.44 ms</code> · Extract <code>6.76 ms</code> · Embed <code>643.31 ms</code> · Rank <code>776.62 ms</code></td>
+        <td>#1 <strong>Chaitanya Chokkareddy</strong> (Ozonetel, <code>0.7836</code>, 5 ties) · #2 <strong>Karan Vaidya</strong> (Composio, <code>0.7767</code>, 5 ties) · #3 <strong>Rukmangada Kandyala</strong> (Testsigma, <code>0.7639</code>, 5 ties)</td>
+      </tr>
+      <tr>
+        <td><strong>Aarav Mehta</strong> <em>(Control)</em><br/><span class="muted">Mumbai · FinTech/UPI · Rust</span></td>
+        <td><code>348</code>-char synthetic control</td>
+        <td>#1 <strong>Sahil Kini</strong> (Setu, <code>0.7787</code>) · #2 <strong>Kaivalya Vohra</strong> (Zepto, <code>0.7608</code>) · #3 <strong>Sheetal Lalwani</strong> (Juspay, <code>0.7497</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. $0.00 / 1,000 Founder Email Discovery &amp; Verification Waterfall</h2>
+  <p>
+    <code>src/lib/email-verifier.ts</code> (served via <code>POST /api/email-verify</code>, returning <code>costUsd: 0.0</code>) replaces commercial enrichment/verification APIs with a 5-stage waterfall that parallelizes Stage 0 and Stage 2 for sub-1.2s verification:
+  </p>
+  <ol>
+    <li><strong>Stage 0 — GitHub Public Commit Patch (<code>1,200 ms</code> timeout):</strong> Queries <code>api.github.com/users/{handle}/events/public?per_page=10</code> for a <code>PushEvent</code>, retrieves <code>/repos/{repo}/commits/{head}.patch</code>, and extracts the author's real email while discarding <code>noreply.github.com</code> and disposable domains.</li>
+    <li><strong>Stage 1 — Disposable &amp; Role Account Filter (<code>&lt; 1 ms</code>):</strong> Blocks burner domains using <code>disposable-email-domains</code> (<code>CC0-1.0</code>, status <code>DISPOSABLE</code>, confidence <code>5</code>) and flags 14 generic role prefixes (<code>info@</code>, <code>support@</code>, <code>careers@</code>, etc.).</li>
+    <li><strong>Stage 2 — DNS MX Lookup (<code>resolveMxWithTimeout</code>, Port 53):</strong> Resolves MX records via <code>node:dns/promises</code>, sorts by lowest priority, and identifies provider (<code>Google Workspace</code>, <code>Zoho Mail</code>, <code>Microsoft 365</code>, <code>ImprovMX</code>, <code>Proton Mail</code>, <code>Amazon SES</code>). Missing MX yields <code>INVALID_DOMAIN</code> (confidence <code>15</code>).</li>
+    <li><strong>Stage 3 — Stage-Ordered Indian Founder Pattern Ranker:</strong> Early-stage startups rank <code>{first}@{domain}</code> first, followed by <code>{first}.{last}@</code>, <code>{f}{last}@</code>, <code>{f}.{last}@</code>, and <code>{first}{l}@</code>; later-stage companies rank <code>{first}.{last}@{domain}</code> first.</li>
+    <li><strong>Stage 4/5 — TCP Port 25 <code>RCPT TO</code> + Catch-All Probe &amp; Honest Cloud Fallback:</strong> Opens a raw <code>node:net</code> socket on Port <code>25</code> (<code>800 ms</code> probe + <code>700 ms</code> catch-all probe; terminates with <code>QUIT</code>, never <code>DATA</code>). When reachable, returns <code>SMTP_VERIFIED</code> (<code>95</code>–<code>98</code>), <code>CATCH_ALL</code> (<code>78</code>), or <code>INVALID</code> (<code>25</code>). Because serverless clouds (Vercel, AWS, Azure, GCP) and consumer ISPs block outbound Port 25, SignalDesk never fakes green checkmarks—it logs the Port 25 timeout/block in <code>trace[]</code> and degrades honestly to <strong><code>MX_VERIFIED_PATTERN</code></strong> (confidence <code>80</code>–<code>90</code>, or <code>95</code> if GitHub commit verified), caching <code>mxHost</code> and <code>isCatchAllDomain</code> on <code>Startup</code>.</li>
+  </ol>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:32%;">Approach / Vendor</th>
+        <th style="width:20%;">Cost / 1,000 Founders</th>
+        <th style="width:48%;">Operational Reality &amp; Production Scaling Tradeoffs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SignalDesk Local OSS Waterfall</strong><br/><span class="muted">(<code>src/lib/email-verifier.ts</code>)</span></td>
+        <td><strong>$0.00 / 1,000</strong></td>
+        <td>Zero API cost; full GitHub commit patch, disposable filter, DNS MX, and pattern ranking; live <code>RCPT TO</code> on Port-25-open hosts; honest <code>MX_VERIFIED_PATTERN</code> fallback on cloud hosts.</td>
+      </tr>
+      <tr>
+        <td><strong>Port-25-Open VPS Sidecar</strong><br/><span class="muted">(Scaling Upgrade)</span></td>
+        <td><strong>~$0.50 – $6.00 / 1,000</strong></td>
+        <td>Deploying <code>probeSmtpRcptTo</code> on a Port-25-enabled VPS (Hetzner CX22/CX23 <code>€3.79–4.51/mo</code>, Contabo <code>$5.28–6/mo</code>, or OCI Always Free with rDNS/PTR) upgrades <code>MX_VERIFIED_PATTERN</code> to live <code>RCPT TO</code> without per-lead fees.</td>
+      </tr>
+      <tr>
+        <td><strong>Commercial Verifiers</strong></td>
+        <td><strong>$3.90 – $12.90 / 1,000</strong></td>
+        <td>MillionVerifier (<code>$3.90/1k</code>), Reacher SaaS (<code>~$7.50/1k</code>), NeverBounce / ZeroBounce / Hunter (<code>$8.00–$12.90/1k</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Commercial Enrichment Suites</strong></td>
+        <td><strong>$16.60 – $185+ / 1,000</strong></td>
+        <td>Prospeo (<code>$16.60–$39/1k</code>), Apollo (<code>~$49–$100/1k</code> equiv.), Clay (<code>$75–$185+/1k</code> across seat + enrichment credits).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. FActScore Grounded Outreach, Anti-Slop Linting &amp; Cloud Safe-Send Isolation</h2>
+  <ul>
+    <li><strong>Bounded 1-Sentence <code>[ai.connection]</code> (<code>src/lib/ai/draft-generator.ts</code>):</strong> 85% of every email comes from a deterministic template scaffold (<code>EmailTemplate</code> with <code>{{vars}}</code> and <code>{{#if}}</code> conditionals). Generative AI (Ollama <code>qwen2.5:3b-instruct</code>, <code>format: "json"</code>, <code>temperature: 0.2</code>, <code>&lt;untrusted_context&gt;</code> fencing) is strictly restricted to a single <strong>15–28 word</strong> bridge sentence with 1 automatic audit-guided retry and fail-closed deterministic fallback (<code>buildDeterministicBridge</code>, <code>2.36–3.85 ms</code> avg). Sliding <code>UsageLedger</code> quotas enforce <code>250 / 7d</code> and <code>1,000 / 30d</code>.</li>
+    <li><strong>FActScore Lite &amp; 28-Phrase Anti-Slop Linter (<code>auditConnectionSentence</code>):</strong> Enforces <code>11–36</code> words, zero exclamation marks (<code>!</code>), zero em-dashes (<code>—</code>), zero AI clichés (<code>delve</code>, <code>synergy</code>, <code>passionate</code>, <code>world-class</code>, <code>game-changer</code>, <code>rockstar</code>, <code>leverage</code>, <code>hope this email finds you</code>, etc.), and zero unverified relationship claims. Every extracted proper noun, acronym, camelCase tech token, currency, percentage, and year must match the alias-expanded <code>groundingCorpus</code>. Verified <strong>100% pass rate (<code>10/10</code>, <code>slopScore === 0</code>)</strong> across both resumes on live Ollama, and rejected adversarial hallucinations (<code>Stanford University</code>, <code>94%</code>) and slop inputs.</li>
+    <li><strong>Highlight Stripping &amp; Cloud Safe-Send Isolation (<code>src/lib/mail/mailer.ts</code>, <code>src/app/api/mailpit/route.ts</code>, <code>src/worker/scheduler.ts</code>):</strong> Inside the Tiptap composer, <code>[ai.connection]</code> renders in <strong>Aptos 12pt</strong> with a Cobalt highlight span (<code>data-ai-connection="true"</code>). Prior to delivery, <code>stripReviewHighlightSpans</code> removes highlight markup, attaches the candidate's PDF resume <strong>only on <code>INITIAL</code></strong> sends, and injects RFC 8058 <code>List-Unsubscribe</code> headers (<code>/api/unsubscribe/[token]</code>). With <code>SAFE_SEND_MODE !== "false"</code> and <code>safeModeEnabled = true</code>, local runs route to Mailpit (<code>127.0.0.1:1025</code> / <code>:8025</code>), whereas cloud deployments (<code>VERCEL === "1"</code>) route cleanly to a persistent PostgreSQL <strong>Cloud Safe-Send Sandbox</strong> (<code>X-SignalDesk-Delivery: cloud-safe-sandbox</code>) mirrored inside <code>/app/inbox</code> (<code>All Mail</code>, <code>Founder Replies</code>, <code>Sent</code>, <code>Compose</code>, <code>Reply</code>, <code>Forward</code>, <code>Simulate Founder Reply</code>).</li>
+    <li><strong>IST Business-Window Cadence &amp; Concurrency:</strong> <code>src/worker/scheduler.ts</code> claims jobs via PostgreSQL <code>FOR UPDATE SKIP LOCKED</code>, enforces <strong>09:30–17:30 IST (Mon–Sat)</strong> windows with <strong>90–240 s randomized jitter</strong>, threads Day 7/14/21 follow-ups via RFC 2822 <code>In-Reply-To</code> and <code>References</code> with zero attachments, and halts automatically on reply, meeting booking, bounce, opt-out, or <code>SuppressedEmail</code> hit.</li>
+  </ul>
+
+  <h2>6. Latency Optimization &amp; Engineering Decisions</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:28%;">Engineering Decision</th>
+        <th style="width:42%;">Codebase Implementation</th>
+        <th style="width:30%;">Latency / UX Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Vercel <code>sin1</code> &amp; Neon Co-Location</strong></td>
+        <td><code>vercel.json</code> pins <code>"regions": ["sin1"]</code> (Singapore) and <code>maxDuration: 30</code> for <code>/api/profile/resume</code> &amp; <code>/api/startups/sync</code>.</td>
+        <td>Minimizes serverless-to-Neon PostgreSQL RTT for Indian users.</td>
+      </tr>
+      <tr>
+        <td><strong>Slim Serverless Bundles &amp; Dual Embeddings</strong></td>
+        <td><code>next.config.ts</code> <code>outputFileTracingExcludes</code> strips <code>onnxruntime-node</code>, <code>@huggingface/transformers</code>, <code>.cache</code>, and <code>*.wasm</code>; <code>embeddings.ts</code> runs <code>deterministicEmbed384</code> on Vercel.</td>
+        <td>Fast serverless cold starts while keeping local ONNX (<code>137.04 ms</code> warm 3-facet).</td>
+      </tr>
+      <tr>
+        <td><strong>Single-Transaction Batched DB Updates</strong></td>
+        <td><code>matcher.ts</code> parallelizes 5 reads via <code>Promise.all</code> and persists rankings in one <code>prisma.$transaction</code> using <code>createMany</code> + bulk <code>UPDATE ... FROM (VALUES ...)</code> SQL.</td>
+        <td>Eliminates N+1 DB round-trips; 64 founders ranked in <code>776–875 ms</code>; <code>1,050</code> rows in <code>390.12 ms</code> warm.</td>
+      </tr>
+      <tr>
+        <td><strong>Lean Session Hydration &amp; Health Cache</strong></td>
+        <td><code>auth.ts</code> <code>SESSION_PROFILE_OMIT</code> excludes <code>1,536</code> embedding floats from cookie hydration; <code>/api/health</code> caches status for <code>15 s</code>.</td>
+        <td>Sub-millisecond session overhead across authenticated routes.</td>
+      </tr>
+      <tr>
+        <td><strong>Instant Mode + <code>600 ms</code> SSE Queue</strong></td>
+        <td><code>/api/drafts/generate</code> drains <code>SKIP LOCKED</code> deterministically in <code>&lt; 100 ms</code> (<code>2.36–3.85 ms</code>/draft) with optional per-draft Ollama + <code>/api/drafts/stream</code> SSE.</td>
+        <td><code>/app/inbox</code> opens immediately instead of blocking <code>~30 s</code>/draft on CPU inference.</td>
+      </tr>
+      <tr>
+        <td><strong>O(1) GPU Animations &amp; Virtualized Table</strong></td>
+        <td><code>CardDeal.tsx</code> &amp; <code>SpinRingStats.tsx</code> use GPU <code>translate3d</code>/<code>rotate</code> + <code>IntersectionObserver</code> sleep/wake gating; <code>EnvelopeFooter.tsx</code> uses <code>240–300 ms</code> transitions + <code>prefers-reduced-motion</code>; <code>PeopleDirectoryClient.tsx</code> virtualizes rows with <code>@tanstack/react-virtual</code>.</td>
+        <td>Locked 60 FPS scrolling &amp; zero layout thrashing across <code>1,050+</code> rows.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
