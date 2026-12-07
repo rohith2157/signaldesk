@@ -255,6 +255,35 @@ function scrubLegacyDemoText(s: string): string {
     .replace(/Veritas/gi, "DocVerify");
 }
 
+const DEMO_FACTS = {
+  school: "IIIT Hyderabad",
+  graduationYear: 2025,
+  degreeMajor: "B.Tech CSE",
+  hometown: "Bengaluru",
+  highSchool: "National Public School, Bengaluru",
+  nicheTech: [
+    "Multi-Agent QA & Testing",
+    "WebRTC & P2P Mesh",
+    "ONNX & Edge Inference",
+    "RAG & MCP Agents",
+    "LiveKit & Voice AI",
+    "Rapier2D & Physics Engines",
+  ],
+  projects: [
+    {
+      name: "Multi-Agent QA Engine",
+      oneLineFact: "autonomous Playwright & LangGraph test runner with self-healing selectors",
+    },
+    {
+      name: "WebRTC P2P Mesh + Edge ONNX",
+      oneLineFact: "peer-to-peer WebRTC mesh with quantized ONNX edge inference & Rapier2D",
+    },
+  ],
+  clubsAndLeadership: ["Open Source Guild", "Robotics & AI Club"],
+  hobbiesAndActivities: ["Hackathons", "Open Source Maintainer", "Chess"],
+  targetSectors: ["AI/Infra", "DevTools", "FinTech"],
+};
+
 /**
  * Returns the seeded sandbox Demo Evaluator account (`demo@mapped.in`), creating
  * and hydrating its `UserProfile` + 3-facet embeddings if not yet present.
@@ -267,11 +296,16 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
   });
 
   if (existing?.profile) {
+    const profileJsonBlob = JSON.stringify({
+      facts: existing.profile.extractedFactsJson,
+      projects: existing.profile.projectsJson,
+    });
     const hasLegacyPersonal =
       /rohith/i.test(existing.fullName) ||
       /rohith/i.test(existing.senderEmail || "") ||
       /anurag|swecha/i.test(existing.profile.collegeRaw || "") ||
-      /anurag|swecha|bugzero|veritas/i.test(existing.profile.outsideWorkBio || "");
+      /anurag|swecha|bugzero|veritas|zero-script|rohith/i.test(existing.profile.outsideWorkBio || "") ||
+      /anurag|swecha|bugzero|veritas|zero-script|rohith/i.test(profileJsonBlob);
 
     if (!hasLegacyPersonal) {
       return existing;
@@ -302,8 +336,12 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
           "Open-source AI builder, Smart India Hackathon finalist, and systems engineer.",
         resumeFileName: "Arjun_Mehta_Demo_Resume.pdf",
         resumeRawText: scrubLegacyDemoText(existing.profile.resumeRawText || ""),
+        extractedFactsJson: DEMO_FACTS as unknown as Prisma.InputJsonValue,
+        skills: DEMO_FACTS.nicheTech,
+        projectsJson: DEMO_FACTS.projects as unknown as Prisma.InputJsonValue,
         activities: ["Open Source Guild", "Robotics & AI Club", "SIH Finalist", "Chess"],
-        clubsAndLeadership: ["Open Source Guild", "Robotics & AI Club"],
+        clubsAndLeadership: DEMO_FACTS.clubsAndLeadership,
+        hobbiesAndActivities: DEMO_FACTS.hobbiesAndActivities,
         achievements: ["SIH Finalist", "Open Source Maintainer"],
       },
     });
@@ -335,34 +373,7 @@ Projects:
 - Voice AI & Conversational Workflows: Shipped real-time voice AI agents using LiveKit and n8n WhatsApp automation.
 Achievements: Smart India Hackathon (SIH) Finalist, Open Source Contributor.`;
 
-  const demoFacts = {
-    school: "IIIT Hyderabad",
-    graduationYear: 2025,
-    degreeMajor: "B.Tech CSE",
-    hometown: "Bengaluru",
-    highSchool: "National Public School, Bengaluru",
-    nicheTech: [
-      "Multi-Agent QA & Testing",
-      "WebRTC & P2P Mesh",
-      "ONNX & Edge Inference",
-      "RAG & MCP Agents",
-      "LiveKit & Voice AI",
-      "Rapier2D & Physics Engines",
-    ],
-    projects: [
-      {
-        name: "Multi-Agent QA Engine",
-        oneLineFact: "autonomous Playwright & LangGraph test runner with self-healing selectors",
-      },
-      {
-        name: "WebRTC P2P Mesh + Edge ONNX",
-        oneLineFact: "peer-to-peer WebRTC mesh with quantized ONNX edge inference & Rapier2D",
-      },
-    ],
-    clubsAndLeadership: ["Open Source Guild", "Robotics & AI Club"],
-    hobbiesAndActivities: ["Hackathons", "Open Source Maintainer", "Chess"],
-    targetSectors: ["AI/Infra", "DevTools", "FinTech"],
-  };
+  const demoFacts = DEMO_FACTS;
 
   const canonicalKeys = matchCanonicalEntities(demoResumeText).map((e) => e.key);
   if (canonicalKeys.length === 0) {
