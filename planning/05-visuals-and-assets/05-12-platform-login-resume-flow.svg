@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #eff6ff; stroke: #0032ff; stroke-width: 2; rx: 12; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .card-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; rx: 12; }
+      .title { font-family: Georgia, 'EB Garamond', serif; font-size: 30px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14.5px; fill: #475569; }
+      .sec-label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; fill: #0032ff; text-transform: uppercase; }
+      .box-title { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .box-title-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .box-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: #475569; }
+      .box-sub-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: #cbd5e1; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #1e293b; }
+      .mono-w { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #93c5fd; }
+      .pill { fill: #dbeafe; rx: 5; }
+      .pill-t { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10.5px; font-weight: 700; fill: #0032ff; }
+      .pill-g { fill: #d1fae5; rx: 5; }
+      .pill-gt { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .arrow { stroke: #0032ff; stroke-width: 2.2; fill: none; marker-end: url(#ah-b); }
+      .arrow-s { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker>
+    <marker id="ah-b" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0032ff"/></marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="960" />
+
+  <!-- Header -->
+  <rect x="40" y="28" width="8" height="58" rx="4" fill="#0032ff" />
+  <text x="64" y="54" class="title">12-Platform Indian Startup Sourcing &amp; Login-to-Resume Flow</text>
+  <text x="64" y="80" class="subtitle">Zero-Paid-Key Public Ingestion (DPDP Sec 3(c)(ii) &amp; robots.txt Compliant) -&gt; Auth.js Login -&gt; Instant Resume Parse -&gt; Ranked Founders</text>
+
+  <!-- TOP HALF: 12 PLATFORMS INGESTION & DEDUPLICATION -->
+  <rect x="40" y="105" width="1520" height="430" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="65" y="132" class="sec-label">PART A — 12 PUBLIC INDIAN STARTUP PLATFORMS (ZERO PAID API KEYS, RESPECTFUL INGESTION)</text>
+
+  <!-- Group 1: Accelerators (P1-P4) -->
+  <rect class="card" x="65" y="148" width="355" height="235" />
+  <rect class="pill" x="85" y="164" width="175" height="22" /><text x="172" y="179" text-anchor="middle" class="pill-t">P1–P4: ACCELERATORS</text>
+  <text x="85" y="210" class="box-title">1. YC India (yc-oss/api)</text>
+  <text x="85" y="227" class="mono">yc-oss.github.io/api/companies/all.json</text>
+  <text x="85" y="255" class="box-title">2. Peak XV Surge</text>
+  <text x="85" y="272" class="mono">surge.peakxv.com/companies (Cohorts 01-12+)</text>
+  <text x="85" y="300" class="box-title">3. Accel Atoms (AI / X)</text>
+  <text x="85" y="317" class="mono">atoms.accel.com (Pre-seed Bharat/AI)</text>
+  <text x="85" y="345" class="box-title">4. Antler India</text>
+  <text x="85" y="362" class="mono">antler.co/india (80-115+ Day-Zero)</text>
+
+  <!-- Group 2: Media & Tech RSS (P5-P8) -->
+  <rect class="card" x="440" y="148" width="355" height="235" />
+  <rect class="pill" x="460" y="164" width="195" height="22" /><text x="557" y="179" text-anchor="middle" class="pill-t">P5–P8: MEDIA &amp; LAUNCHES</text>
+  <text x="460" y="210" class="box-title">5. YourStory / Tech30</text>
+  <text x="460" y="227" class="mono">yourstory.com/feed (Official RSS)</text>
+  <text x="460" y="255" class="box-title">6. Inc42 Startup Tracker</text>
+  <text x="460" y="272" class="mono">inc42.com/feed/ (Public RSS only)</text>
+  <text x="460" y="300" class="box-title">7. Wellfound (AngelList)</text>
+  <text x="460" y="317" class="mono">User CSV/URL import + /careers</text>
+  <text x="460" y="345" class="box-title">8. Product Hunt</text>
+  <text x="460" y="362" class="mono">producthunt.com/feed + GraphQL v2</text>
+
+  <!-- Group 3: OSS, HN, Gov, Builders (P9-P12) -->
+  <rect class="card" x="815" y="148" width="355" height="235" />
+  <rect class="pill" x="835" y="164" width="215" height="22" /><text x="942" y="179" text-anchor="middle" class="pill-t">P9–P12: OSS, HN &amp; REGISTRIES</text>
+  <text x="835" y="210" class="box-title">9. GitHub India OSS</text>
+  <text x="835" y="227" class="mono">api.github.com/search/users?q=location:India</text>
+  <text x="835" y="255" class="box-title">10. Hacker News (Algolia API)</text>
+  <text x="835" y="272" class="mono">hn.algolia.com/api/v1/search_by_date</text>
+  <text x="835" y="300" class="box-title">11. Startup India (DPIIT) / Tracxn</text>
+  <text x="835" y="317" class="mono">data.gov.in DPIIT CSV + public Tracxn</text>
+  <text x="835" y="345" class="box-title">12. Peerlist + Cutshort / Instahyre</text>
+  <text x="835" y="362" class="mono">peerlist.io/launch + user CSV import</text>
+
+  <!-- Entity Deduplication & Postgres Pool -->
+  <rect class="card-dark" x="1195" y="148" width="340" height="235" />
+  <text x="1218" y="180" class="box-title-w">Entity Resolution &amp; Merge</text>
+  <text x="1218" y="208" class="box-sub-w">1. Canonical root domain (citext)</text>
+  <text x="1218" y="230" class="box-sub-w">2. pg_trgm similarity &gt;= 0.85 + city</text>
+  <text x="1218" y="252" class="box-sub-w">3. DPIIT / YC / GitHub ID match</text>
+  <text x="1218" y="280" class="box-sub-w">4. Field-level precedence merge +</text>
+  <text x="1218" y="300" class="box-sub-w">   14-day Startup.cooldownUntil</text>
+  <text x="1218" y="335" class="mono-w">PostgreSQL 18: Startup + Founder</text>
+  <text x="1218" y="355" class="mono-w">Precomputed 384-d BGE-small vectors</text>
+
+  <!-- Arrows P1-P12 -> Deduplication -->
+  <line class="arrow-s" x1="420" y1="265" x2="440" y2="265" />
+  <line class="arrow-s" x1="795" y1="265" x2="815" y2="265" />
+  <line class="arrow" x1="1170" y1="265" x2="1195" y2="265" />
+
+  <!-- Compliance Banner inside Top Half -->
+  <rect class="card-green" x="65" y="405" width="1470" height="110" />
+  <text x="88" y="435" class="box-title" fill="#047857">Strict Legal &amp; Technical Guardrails Across All 12 Sources</text>
+  <text x="88" y="460" class="box-sub">• DPDP Act 2023 Sec 3(c)(ii): Only publicly available founder/company profiles &amp; official feeds/APIs; zero paywall bypasses or private PII scraping.</text>
+  <text x="88" y="482" class="box-sub">• Rate Limiting &amp; Provenance: Respects robots.txt / llms.txt (&lt;=1 req/s), stores sourcePlatform + sourceUrl + lastVerifiedAt on every Startup &amp; Founder row.</text>
+  <text x="88" y="502" class="mono">Note: Toplyne excluded (shut down); Inc42+ DataLabs paywall never touched; Wellfound/Peerlist/Cutshort use user-initiated CSV/URL import.</text>
+
+  <!-- BOTTOM HALF: LOGIN -> RESUME -> DYNAMIC MATCHING FLOW -->
+  <rect x="40" y="560" width="1520" height="365" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="65" y="588" class="sec-label">PART B — MPPED.COM LOGIN -&gt; RESUME UPLOAD -&gt; DYNAMIC 12-PLATFORM MATCHING FLOW</text>
+
+  <!-- Step 1: Login -->
+  <rect class="card-accent" x="65" y="610" width="320" height="290" />
+  <rect class="pill" x="85" y="628" width="90" height="22" /><text x="130" y="643" text-anchor="middle" class="pill-t">1. LOGIN</text>
+  <text x="85" y="672" class="box-title">Auth.js v5 + Demo Bypass</text>
+  <text x="85" y="698" class="box-sub">• Offline scrypt Credentials</text>
+  <text x="85" y="718" class="box-sub">• Optional Google / MS OAuth</text>
+  <text x="85" y="738" class="box-sub">• 1-Click "Demo Evaluator"</text>
+  <text x="85" y="758" class="box-sub">  (3 sample Indian resumes)</text>
+  <text x="85" y="790" class="mono">POST /api/auth/demo-session</text>
+  <text x="85" y="815" class="box-sub">Post-Login Gate:</text>
+  <text x="85" y="835" class="mono">if (!onboardingCompleted)</text>
+  <text x="85" y="853" class="mono">  redirect('/app/profiler')</text>
+
+  <line class="arrow" x1="385" y1="755" x2="425" y2="755" />
+
+  <!-- Step 2: Resume Upload & Extraction -->
+  <rect class="card" x="425" y="610" width="350" height="290" />
+  <rect class="pill" x="445" y="628" width="125" height="22" /><text x="507" y="643" text-anchor="middle" class="pill-t">2. RESUME PARSE</text>
+  <text x="445" y="672" class="box-title">Live PDF Extraction &amp; Scrub</text>
+  <text x="445" y="698" class="box-sub">1. unpdf extracts raw resume text</text>
+  <text x="445" y="718" class="box-sub">2. PII scrub (phone/PAN/Aadhaar)</text>
+  <text x="445" y="738" class="box-sub">3. Ollama qwen2.5:7b JSON +</text>
+  <text x="445" y="758" class="box-sub">   substring grounding check</text>
+  <text x="445" y="778" class="box-sub">4. Indian Canonical Dict fallback</text>
+  <text x="445" y="805" class="mono">POST /api/profile/resume</text>
+  <text x="445" y="830" class="box-sub">Live "What Mapped read" rail +</text>
+  <text x="445" y="850" class="box-sub">3-facet 384-d BGE-small vectors</text>
+
+  <line class="arrow" x1="775" y1="755" x2="815" y2="755" />
+
+  <!-- Step 3: Multi-Platform Weighted Retrieval -->
+  <rect class="card-dark" x="815" y="610" width="365" height="290" />
+  <rect class="pill-g" x="835" y="628" width="155" height="22" /><text x="912" y="643" text-anchor="middle" class="pill-gt">3. DYNAMIC RANKING</text>
+  <text x="835" y="672" class="box-title-w">12-Platform Weighted Retrieval</text>
+  <text x="835" y="700" class="box-sub-w">Stage 1: Past-chat &amp; domain cooldown</text>
+  <text x="835" y="720" class="box-sub-w">Stage 2: RRF (k=60) + Composite Score:</text>
+  <text x="835" y="746" class="mono-w">0.40 semantic + 0.30 rarityOverlap</text>
+  <text x="835" y="766" class="mono-w">+ 0.20 hiringIntent + 0.10 stagePrior</text>
+  <text x="835" y="796" class="box-sub-w">• Excludes routine skills (Python/React)</text>
+  <text x="835" y="816" class="box-sub-w">  as icebreakers; boosts rare ties</text>
+  <text x="835" y="846" class="mono-w">POST /api/matches/recompute</text>
+
+  <line class="arrow" x1="1180" y1="755" x2="1220" y2="755" />
+
+  <!-- Step 4: Populated People & Inbox -->
+  <rect class="card-accent" x="1220" y="610" width="315" height="290" />
+  <rect class="pill" x="1240" y="628" width="155" height="22" /><text x="1317" y="643" text-anchor="middle" class="pill-t">4. POPULATED WORKSPACE</text>
+  <text x="1240" y="672" class="box-title">Tailored People &amp; Inbox</text>
+  <text x="1240" y="700" class="box-sub">• /app/people immediately shows</text>
+  <text x="1240" y="720" class="box-sub">  ranked Indian founders across all</text>
+  <text x="1240" y="740" class="box-sub">  12 sources with platform badges</text>
+  <text x="1240" y="770" class="box-sub">• /app/inbox pre-hydrates grounded</text>
+  <text x="1240" y="790" class="box-sub">  [ai.connection] from shared ties</text>
+  <text x="1240" y="820" class="box-sub">• Safe test-send -&gt; Mailpit :8025</text>
+  <text x="1240" y="850" class="mono">0 paid APIs  •  100% reproducible</text>
+</svg>

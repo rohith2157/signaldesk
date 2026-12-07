@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #eff6ff; stroke: #0032ff; stroke-width: 2; rx: 12; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .card-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 12; }
+      .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 12; }
+      .title { font-family: Georgia, 'Times New Roman', serif; font-size: 32px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; fill: #475569; }
+      .sec-label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; fill: #0032ff; text-transform: uppercase; }
+      .box-title { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .box-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12.5px; fill: #475569; }
+      .box-sub-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12.5px; fill: #cbd5e1; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 11.5px; fill: #1e293b; }
+      .mono-w { font-family: Consolas, 'Courier New', monospace; font-size: 11.5px; fill: #93c5fd; }
+      .pill { fill: #e0e7ff; rx: 6; }
+      .pill-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #0032ff; }
+      .pill-g { fill: #d1fae5; rx: 6; }
+      .pill-g-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #047857; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #0032ff; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-green { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrowhead-green); }
+      .zone { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; rx: 16; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0032ff" />
+    </marker>
+    <marker id="arrowhead-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="1600" height="960" />
+
+  <!-- Header -->
+  <rect x="40" y="30" width="8" height="58" rx="4" fill="#0032ff" />
+  <text x="64" y="56" class="title">Mapped India — 100% Open-Source System Architecture</text>
+  <text x="64" y="82" class="subtitle">Zero Paid API Keys  |  Local-First AI Inference  |  Next.js 15 + PostgreSQL 18 + Prisma + Ollama + Transformers.js + Mailpit</text>
+  <rect x="1320" y="36" width="240" height="40" rx="8" fill="#0032ff" />
+  <text x="1440" y="61" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#ffffff">$0 / 1,000 FOUNDERS STACK</text>
+
+  <!-- Layer 1: Client & Presentation -->
+  <rect class="zone" x="40" y="115" width="1520" height="175" />
+  <text x="60" y="140" class="sec-label">1. PRESENTATION &amp; INTERACTION LAYER (NEXT.JS 15 APP ROUTER + TAILWIND + EB GARAMOND / SWITZER / #0032FF)</text>
+
+  <rect class="card-accent" x="65" y="158" width="280" height="112" />
+  <text x="85" y="185" class="box-title">Profiler &amp; Resume Upload</text>
+  <text x="85" y="207" class="box-sub">PDF drag-drop + manual form</text>
+  <text x="85" y="226" class="box-sub">IIT/NIT/IIM &amp; stack normalization</text>
+  <rect class="pill" x="85" y="238" width="120" height="22" />
+  <text x="145" y="253" text-anchor="middle" class="pill-text">/onboarding</text>
+
+  <rect class="card" x="375" y="158" width="280" height="112" />
+  <text x="395" y="185" class="box-title">Ranked Founders Discovery</text>
+  <text x="395" y="207" class="box-sub">Hybrid score + match reason chips</text>
+  <text x="395" y="226" class="box-sub">Filter: Stage, City, Sector, Warmth</text>
+  <rect class="pill" x="395" y="238" width="120" height="22" />
+  <text x="455" y="253" text-anchor="middle" class="pill-text">/founders</text>
+
+  <rect class="card" x="685" y="158" width="280" height="112" />
+  <text x="705" y="185" class="box-title">Split-Pane Inbox &amp; Composer</text>
+  <text x="705" y="207" class="box-sub">Template placeholders [ai.connection]</text>
+  <text x="705" y="226" class="box-sub">Grounding badges + Safe Test Send</text>
+  <rect class="pill" x="705" y="238" width="120" height="22" />
+  <text x="765" y="253" text-anchor="middle" class="pill-text">/inbox</text>
+
+  <rect class="card" x="995" y="158" width="265" height="112" />
+  <text x="1015" y="185" class="box-title">Kanban Pipeline &amp; Follow-up</text>
+  <text x="1015" y="207" class="box-sub">@dnd-kit 5-stage CRM board</text>
+  <text x="1015" y="226" class="box-sub">Day 7 / 14 / 21 reminder engine</text>
+  <rect class="pill" x="1015" y="238" width="120" height="22" />
+  <text x="1075" y="253" text-anchor="middle" class="pill-text">/pipeline</text>
+
+  <rect class="card" x="1290" y="158" width="250" height="112" />
+  <text x="1310" y="185" class="box-title">Analytics &amp; Eval Console</text>
+  <text x="1310" y="207" class="box-sub">Reply rate by stage &amp; template</text>
+  <text x="1310" y="226" class="box-sub">Hallucination &amp; bounce telemetry</text>
+  <rect class="pill" x="1310" y="238" width="120" height="22" />
+  <text x="1370" y="253" text-anchor="middle" class="pill-text">/analytics</text>
+
+  <!-- Layer 2: Next.js Server Actions & Domain Services -->
+  <rect class="zone" x="40" y="320" width="1520" height="205" />
+  <text x="60" y="345" class="sec-label">2. APPLICATION &amp; ORCHESTRATION LAYER (NEXT.JS 15 SERVER ACTIONS + ROUTE HANDLERS)</text>
+
+  <rect class="card" x="65" y="365" width="335" height="140" />
+  <text x="85" y="392" class="box-title">Resume &amp; Profile Extractor</text>
+  <text x="85" y="415" class="box-sub">1. unpdf (Mozilla PDF.js) extracts raw text</text>
+  <text x="85" y="435" class="box-sub">2. Alias dictionary normalizes IIT/NIT/BLR</text>
+  <text x="85" y="455" class="box-sub">3. Ollama JSON mode -&gt; structured skills</text>
+  <text x="85" y="482" class="mono">POST /api/profile/parse-resume</text>
+
+  <rect class="card" x="425" y="365" width="350" height="140" />
+  <text x="445" y="392" class="box-title">Hybrid Matching &amp; Ranking Engine</text>
+  <text x="445" y="415" class="box-sub">Stage 1: Deterministic + BGE-small cosine</text>
+  <text x="445" y="435" class="box-sub">Stage 2: IDF rarity-weighted re-ranker</text>
+  <text x="445" y="455" class="box-sub">Deduplicates already-contacted founders</text>
+  <text x="445" y="482" class="mono">POST /api/matches/compute</text>
+
+  <rect class="card" x="800" y="365" width="355" height="140" />
+  <text x="820" y="392" class="box-title">Grounded NLG Drafting Service</text>
+  <text x="820" y="415" class="box-sub">Deterministic template hydration first</text>
+  <text x="820" y="435" class="box-sub">Ollama fills ONLY [ai.connection] slot</text>
+  <text x="820" y="455" class="box-sub">Entity-grounding + anti-slop verifier</text>
+  <text x="820" y="482" class="mono">POST /api/drafts/generate</text>
+
+  <rect class="card" x="1180" y="365" width="360" height="140" />
+  <text x="1200" y="392" class="box-title">Email Waterfall &amp; Safe Sender</text>
+  <text x="1200" y="415" class="box-sub">Pattern permutation + DNS MX lookup</text>
+  <text x="1200" y="435" class="box-sub">SMTP RCPT TO + catch-all probe</text>
+  <text x="1200" y="455" class="box-sub">Nodemailer -&gt; Mailpit (dev) / Gmail OAuth</text>
+  <text x="1200" y="482" class="mono">POST /api/emails/verify | /send</text>
+
+  <!-- Arrows Layer 1 <-> Layer 2 -->
+  <line class="arrow-blue" x1="205" y1="270" x2="205" y2="365" />
+  <line class="arrow-blue" x1="515" y1="270" x2="555" y2="365" />
+  <line class="arrow-blue" x1="825" y1="270" x2="925" y2="365" />
+  <line class="arrow-blue" x1="1125" y1="270" x2="1280" y2="365" />
+  <line class="arrow" x1="1415" y1="270" x2="1415" y2="365" />
+
+  <!-- Layer 3: Local AI, Verification & Persistence -->
+  <rect class="zone" x="40" y="555" width="1520" height="365" />
+  <text x="60" y="580" class="sec-label">3. LOCAL AI RUNTIME, VERIFICATION INFRA &amp; PERSISTENCE (100% SELF-HOSTED / ZERO PAID KEYS)</text>
+
+  <!-- Ollama Box -->
+  <rect class="card-dark" x="65" y="605" width="440" height="165" />
+  <text x="88" y="635" class="box-title-w">Ollama Local LLM Runtime</text>
+  <text x="88" y="660" class="box-sub-w">Primary: qwen2.5:7b-instruct (Q4_K_M, ~4.7 GB VRAM)</text>
+  <text x="88" y="682" class="box-sub-w">Fast Fallback: llama3.2:3b (Q4_K_M, ~2.0 GB RAM)</text>
+  <text x="88" y="704" class="box-sub-w">Strict JSON schema + temp=0.2 for grounded slots</text>
+  <text x="88" y="734" class="mono-w">http://127.0.0.1:11434/api/generate</text>
+  <rect class="pill-g" x="380" y="618" width="105" height="22" />
+  <text x="432" y="633" text-anchor="middle" class="pill-g-text">Apache-2.0 / MIT</text>
+
+  <!-- Transformers.js Box -->
+  <rect class="card-dark" x="535" y="605" width="465" height="165" />
+  <text x="558" y="635" class="box-title-w">Transformers.js + BGE-small-en-v1.5</text>
+  <text x="558" y="660" class="box-sub-w">In-process ONNX runtime (@huggingface/transformers)</text>
+  <text x="558" y="682" class="box-sub-w">384-dim dense embeddings (~130 MB quantized)</text>
+  <text x="558" y="704" class="box-sub-w">Paired with fuse.js + IDF rarity for hybrid scoring</text>
+  <text x="558" y="734" class="mono-w">Xenova/bge-small-en-v1.5 (Zero Python needed)</text>
+  <rect class="pill-g" x="880" y="618" width="100" height="22" />
+  <text x="930" y="633" text-anchor="middle" class="pill-g-text">MIT License</text>
+
+  <!-- Mailpit + Verifier Box -->
+  <rect class="card-green" x="1030" y="605" width="510" height="165" />
+  <text x="1055" y="635" class="box-title">SMTP Verification &amp; Mailpit Sandbox</text>
+  <text x="1055" y="660" class="box-sub">DNS MX resolution (node:dns/promises) + Port 25 RCPT TO</text>
+  <text x="1055" y="682" class="box-sub">Random-local-part catch-all probe + disposable blocklist</text>
+  <text x="1055" y="704" class="box-sub">Mailpit (axllent/mailpit) captures all test sends locally</text>
+  <text x="1055" y="734" class="mono">SMTP :1025  |  Web UI http://localhost:8025</text>
+  <rect class="pill-g" x="1420" y="618" width="100" height="22" />
+  <text x="1470" y="633" text-anchor="middle" class="pill-g-text">Safe Test Mode</text>
+
+  <!-- PostgreSQL 18 + Prisma -->
+  <rect class="card-accent" x="65" y="795" width="1475" height="105" />
+  <text x="90" y="827" class="box-title">PostgreSQL 18 + Prisma ORM (localhost:5432 / mapped_india)</text>
+  <text x="90" y="852" class="box-sub">Core Models:  UserProfile  •  Startup (60+ Indian Seed/Series A/Growth)  •  Founder (Alma Mater, Past Cos, EmailConfidence)  •  MatchResult  •  EmailTemplate  •  EmailDraft  •  OutreachEvent</text>
+  <text x="90" y="877" class="mono">prisma/schema.prisma  -&gt;  npx prisma migrate dev  |  pgvector / JSONB float4[] embeddings  |  Zero external cloud DB dependency</text>
+
+  <!-- Arrows Layer 2 <-> Layer 3 -->
+  <line class="arrow" x1="230" y1="505" x2="230" y2="605" />
+  <line class="arrow" x1="600" y1="505" x2="720" y2="605" />
+  <line class="arrow" x1="920" y1="505" x2="400" y2="605" />
+  <line class="arrow-green" x1="1360" y1="505" x2="1360" y2="605" />
+  <line class="arrow-blue" x1="505" y1="770" x2="505" y2="795" />
+  <line class="arrow-blue" x1="765" y1="770" x2="765" y2="795" />
+  <line class="arrow-blue" x1="1285" y1="770" x2="1285" y2="795" />
+</svg>

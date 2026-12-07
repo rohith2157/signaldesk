@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #eff6ff; stroke: #0032ff; stroke-width: 2; rx: 12; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .card-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 12; }
+      .card-red { fill: #fff1f2; stroke: #e11d48; stroke-width: 1.8; rx: 12; }
+      .title { font-family: Georgia, 'Times New Roman', serif; font-size: 32px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; fill: #475569; }
+      .sec-label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; fill: #0032ff; text-transform: uppercase; }
+      .box-title { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .box-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; fill: #475569; }
+      .box-sub-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #1e293b; }
+      .mono-w { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #93c5fd; }
+      .step-num { fill: #0032ff; }
+      .step-num-t { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#ah); }
+      .arrow-blue { stroke: #0032ff; stroke-width: 2.4; fill: none; marker-end: url(#ah-b); }
+      .arrow-green { stroke: #059669; stroke-width: 2.2; fill: none; marker-end: url(#ah-g); }
+      .arrow-amber { stroke: #d97706; stroke-width: 2.2; fill: none; marker-end: url(#ah-a); }
+      .arrow-red { stroke: #e11d48; stroke-width: 2.2; fill: none; marker-end: url(#ah-r); }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#475569"/></marker>
+    <marker id="ah-b" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0032ff"/></marker>
+    <marker id="ah-g" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#059669"/></marker>
+    <marker id="ah-a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d97706"/></marker>
+    <marker id="ah-r" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e11d48"/></marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="960" />
+
+  <!-- Header -->
+  <rect x="40" y="30" width="8" height="58" rx="4" fill="#0032ff" />
+  <text x="64" y="56" class="title">Email-Finding Waterfall &amp; $0 / 1,000 Founders Economics</text>
+  <text x="64" y="82" class="subtitle">Zero-API-Cost Verification Pipeline: Public Indian Startup Sourcing -&gt; Pattern Permutation -&gt; DNS MX -&gt; SMTP RCPT TO -&gt; Catch-All</text>
+
+  <!-- Step 1: Sourcing -->
+  <circle class="step-num" cx="80" cy="175" r="18" /><text x="80" y="180" text-anchor="middle" class="step-num-t">1</text>
+  <rect class="card-accent" x="115" y="120" width="880" height="115" />
+  <text x="140" y="150" class="box-title">Public Indian Startup &amp; Founder Sourcing (Respectful, Zero Paid Scrapers)</text>
+  <text x="140" y="175" class="box-sub">Sources: YC India Directory  •  Peak XV Surge  •  Accel Atoms  •  Antler India  •  Inc42 / YourStory  •  Startup India</text>
+  <text x="140" y="198" class="mono">Extracted Tuple:  { founder_name: "Aarav Mehta", company: "FinStack", domain: "finstack.in", stage: "Seed" }</text>
+  <text x="140" y="218" class="box-sub">Filters out disposable domains via open-source disposable-email-domains blocklist.</text>
+
+  <line class="arrow-blue" x1="555" y1="235" x2="555" y2="270" />
+
+  <!-- Step 2: Permutation -->
+  <circle class="step-num" cx="80" cy="325" r="18" /><text x="80" y="330" text-anchor="middle" class="step-num-t">2</text>
+  <rect class="card" x="115" y="270" width="880" height="115" />
+  <text x="140" y="300" class="box-title">Deterministic Pattern Permutation Generator (6 Ranked Candidates)</text>
+  <text x="140" y="325" class="box-sub">Ordered by empirical Indian Seed/Series A startup prevalence (~88% hit rate in top 3):</text>
+  <text x="140" y="350" class="mono">1. first@domain (aarav@finstack.in)      2. first.last@domain      3. f.last@domain</text>
+  <text x="140" y="370" class="mono">4. firstlast@domain                     5. flast@domain           6. founder@ / founders@</text>
+
+  <line class="arrow-blue" x1="555" y1="385" x2="555" y2="420" />
+
+  <!-- Step 3: DNS MX -->
+  <circle class="step-num" cx="80" cy="475" r="18" /><text x="80" y="480" text-anchor="middle" class="step-num-t">3</text>
+  <rect class="card" x="115" y="420" width="880" height="110" />
+  <text x="140" y="450" class="box-title">DNS MX Record Resolution &amp; Mail Provider Fingerprinting (node:dns/promises)</text>
+  <text x="140" y="475" class="box-sub">Resolves MX hosts (cached per domain in PostgreSQL) and detects Google Workspace vs Zoho Mail India vs Microsoft 365.</text>
+  <text x="140" y="500" class="mono">If MX missing or NXDOMAIN -&gt; Short-circuit as UNDELIVERABLE (0 SMTP sockets opened).</text>
+
+  <line class="arrow-blue" x1="555" y1="530" x2="555" y2="565" />
+
+  <!-- Step 4: SMTP RCPT TO + Catch-all -->
+  <circle class="step-num" cx="80" cy="625" r="18" /><text x="80" y="630" text-anchor="middle" class="step-num-t">4</text>
+  <rect class="card-dark" x="115" y="565" width="880" height="125" />
+  <text x="140" y="595" class="box-title-w">Zero-Send SMTP Handshake &amp; Catch-All Probe (Reacher / AfterShip Pattern)</text>
+  <text x="140" y="620" class="mono-w">HELO mapped.local  -&gt;  MAIL FROM:&lt;verify@mapped.local&gt;  -&gt;  RCPT TO:&lt;candidate@domain&gt;  -&gt;  QUIT (NO DATA)</text>
+  <text x="140" y="646" class="box-sub-w">• Catch-All Probe: First tests RCPT TO:&lt;zz9q8x7k_invalid@domain&gt;. If 250 OK, domain is Catch-All.</text>
+  <text x="140" y="668" class="box-sub-w">• Ethical Rate-Limit: Max 2 concurrent probes/domain, 1.5s jitter, respects 421/450 greylisting.</text>
+
+  <!-- Step 5: 3 Classification Outcomes -->
+  <line class="arrow-green" x1="260" y1="690" x2="260" y2="740" />
+  <line class="arrow-amber" x1="555" y1="690" x2="555" y2="740" />
+  <line class="arrow-red" x1="850" y1="690" x2="850" y2="740" />
+
+  <rect class="card-green" x="115" y="740" width="280" height="165" />
+  <text x="135" y="772" class="box-title" fill="#047857">VERIFIED (250 OK)</text>
+  <text x="135" y="798" class="box-sub">Non-catch-all MX confirmed</text>
+  <text x="135" y="818" class="box-sub">mailbox exists (score: 0.95).</text>
+  <text x="135" y="846" class="mono">• Auto-selected for outreach</text>
+  <text x="135" y="866" class="mono">• &lt;2% expected bounce rate</text>
+
+  <rect class="card-amber" x="415" y="740" width="280" height="165" />
+  <text x="435" y="772" class="box-title" fill="#b45309">CATCH-ALL (RISKY)</text>
+  <text x="435" y="798" class="box-sub">Domain accepts all RCPT TO.</text>
+  <text x="435" y="818" class="box-sub">Ranks first@ &gt; first.last@</text>
+  <text x="435" y="846" class="mono">• Flagged amber in UI</text>
+  <text x="435" y="866" class="mono">• Lower batch priority</text>
+
+  <rect class="card-red" x="715" y="740" width="280" height="165" />
+  <text x="735" y="772" class="box-title" fill="#be123c">INVALID (550 5.1.1)</text>
+  <text x="735" y="798" class="box-sub">Mailbox rejected by MX or</text>
+  <text x="735" y="818" class="box-sub">disposable domain blocked.</text>
+  <text x="735" y="846" class="mono">• Suppressed from sending</text>
+  <text x="735" y="866" class="mono">• Protects sender reputation</text>
+
+  <!-- RIGHT PANEL: COST PER 1,000 FOUNDERS COMPARISON -->
+  <rect x="1030" y="120" width="530" height="785" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="1060" y="160" class="sec-label" fill="#60a5fa">COST PER 1,000 FOUNDERS BENCHMARK</text>
+  <text x="1060" y="192" class="box-title-w" font-size="22">Why Self-Hosted Wins: $0.00 / 1k</text>
+  <text x="1060" y="218" class="box-sub-w">Compared against commercial enrichment &amp; verification APIs:</text>
+
+  <!-- Bar 1: Mapped India -->
+  <rect x="1060" y="255" width="470" height="115" rx="10" fill="#1e293b" stroke="#059669" stroke-width="2" />
+  <text x="1080" y="285" class="box-title-w">1. Mapped India (Self-Hosted OSS)</text>
+  <text x="1420" y="285" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#34d399">$0.00</text>
+  <rect x="1080" y="302" width="12" height="14" rx="3" fill="#34d399" />
+  <text x="1080" y="338" class="box-sub-w">Public directories + node:dns + local SMTP RCPT</text>
+  <text x="1080" y="356" class="mono-w">Mailpit dev sandbox + Gmail OAuth (0 SaaS fees)</text>
+
+  <!-- Bar 2: Optional Residential/VPS -->
+  <rect x="1060" y="390" width="470" height="110" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="1080" y="420" class="box-title-w">2. Optional Clean-IP VPS (Prod Port 25)</text>
+  <text x="1405" y="420" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#60a5fa">~$0.20</text>
+  <rect x="1080" y="437" width="45" height="14" rx="3" fill="#60a5fa" />
+  <text x="1080" y="472" class="box-sub-w">If ISP blocks outbound Port 25, a $5/mo VPS</text>
+  <text x="1080" y="490" class="mono-w">amortizes to ~$0.20 per 1,000 verified founders</text>
+
+  <!-- Bar 3: Hunter.io / Clearbit -->
+  <rect x="1060" y="520" width="470" height="110" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+  <text x="1080" y="550" class="box-title-w">3. Commercial Finder (Hunter / Apollo)</text>
+  <text x="1395" y="550" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#fbbf24">$49–$99</text>
+  <rect x="1080" y="567" width="290" height="14" rx="3" fill="#fbbf24" />
+  <text x="1080" y="602" class="box-sub-w">Paid credit tiers ($0.05–$0.10/lookup)</text>
+  <text x="1080" y="620" class="mono-w">Requires API keys + recurring monthly lock-in</text>
+
+  <!-- Bar 4: Clay / Waterfall SaaS -->
+  <rect x="1060" y="650" width="470" height="110" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+  <text x="1080" y="680" class="box-title-w">4. Multi-Vendor Waterfall (Clay + LLM)</text>
+  <text x="1385" y="680" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#fb7185">$149+</text>
+  <rect x="1080" y="697" width="420" height="14" rx="3" fill="#fb7185" />
+  <text x="1080" y="732" class="box-sub-w">Stacked enrichment + OpenAI token fees</text>
+  <text x="1080" y="750" class="mono-w">Violates Proofr $0 open-source constraint</text>
+
+  <!-- Deliverability Guardrails -->
+  <rect x="1060" y="782" width="470" height="100" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+  <text x="1080" y="810" class="box-title-w">Deliverability &amp; Reputation Safeguards</text>
+  <text x="1080" y="834" class="box-sub-w">• SPF / DKIM / DMARC pre-flight check before live send</text>
+  <text x="1080" y="854" class="box-sub-w">• Jittered send window (45–120s) + max 25/day warm-up cap</text>
+  <text x="1080" y="874" class="box-sub-w">• Automatic Day 7 / Day 14 / Day 21 follow-up queue</text>
+</svg>

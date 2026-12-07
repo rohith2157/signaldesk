@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #eff6ff; stroke: #0032ff; stroke-width: 2; rx: 12; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .card-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .card-red { fill: #fff1f2; stroke: #e11d48; stroke-width: 1.8; rx: 12; }
+      .title { font-family: Georgia, 'Times New Roman', serif; font-size: 32px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; fill: #475569; }
+      .sec-label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; fill: #0032ff; text-transform: uppercase; }
+      .box-title { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .box-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; fill: #475569; }
+      .box-sub-w { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #0f172a; }
+      .mono-w { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #93c5fd; }
+      .formula { font-family: Consolas, 'Courier New', monospace; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .badge { fill: #0032ff; rx: 6; }
+      .badge-t { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#ah); }
+      .arrow-blue { stroke: #0032ff; stroke-width: 2.4; fill: none; marker-end: url(#ah-b); }
+      .arrow-green { stroke: #059669; stroke-width: 2.2; fill: none; marker-end: url(#ah-g); }
+      .arrow-red { stroke: #e11d48; stroke-width: 2.2; fill: none; marker-end: url(#ah-r); }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#475569"/></marker>
+    <marker id="ah-b" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0032ff"/></marker>
+    <marker id="ah-g" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#059669"/></marker>
+    <marker id="ah-r" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e11d48"/></marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="960" />
+
+  <!-- Header -->
+  <rect x="40" y="30" width="8" height="58" rx="4" fill="#0032ff" />
+  <text x="64" y="56" class="title">Hybrid Matching &amp; Grounded [ai.connection] Pipeline</text>
+  <text x="64" y="82" class="subtitle">Two-Stage Rarity-Weighted Retrieval + Entity-Verified Zero-Hallucination Cold Email Generation</text>
+
+  <!-- LEFT COLUMN: PART 1 - HYBRID MATCHING -->
+  <rect x="40" y="115" width="740" height="805" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="65" y="145" class="sec-label">STAGE A — HYBRID RANKING &amp; ENTITY NORMALIZATION</text>
+
+  <!-- Step 1: Normalization -->
+  <rect class="card" x="65" y="165" width="690" height="135" />
+  <rect class="badge" x="85" y="182" width="72" height="22" /><text x="121" y="197" text-anchor="middle" class="badge-t">STEP 1</text>
+  <text x="170" y="198" class="box-title">Indian Entity Alias Normalization (Deterministic)</text>
+  <text x="85" y="224" class="box-sub">Maps user resume &amp; founder attributes to canonical IDs before scoring:</text>
+  <text x="85" y="248" class="mono">• Colleges:  "IITB" / "IIT Bombay" / "Powai"  -&gt;  canonical:iit_bombay</text>
+  <text x="85" y="268" class="mono">• Cities:    "Bangalore" / "BLR" / "Koramangala"  -&gt;  canonical:bengaluru</text>
+  <text x="85" y="288" class="mono">• Past Cos:  "Flipkart" / "Razorpay" / "Swiggy"  -&gt;  canonical:india_unicorn_mafia</text>
+
+  <line class="arrow-blue" x1="410" y1="300" x2="410" y2="335" />
+
+  <!-- Step 2: Two-Stage Signals -->
+  <rect class="card" x="65" y="335" width="335" height="175" />
+  <rect class="badge" x="85" y="352" width="72" height="22" /><text x="121" y="367" text-anchor="middle" class="badge-t">SIGNAL 1</text>
+  <text x="170" y="368" class="box-title">Rarity-Weighted Overlap</text>
+  <text x="85" y="395" class="box-sub">Inverse Document Frequency (IDF):</text>
+  <text x="85" y="418" class="mono">w(f) = log(N / df(f))</text>
+  <text x="85" y="443" class="box-sub">• Rare shared trait (same IIT dept,</text>
+  <text x="85" y="463" class="box-sub">  ex-Razorpay, Rust+WebGPU) &gt;&gt;</text>
+  <text x="85" y="483" class="box-sub">  generic ("Python", "Bengaluru")</text>
+
+  <rect class="card" x="420" y="335" width="335" height="175" />
+  <rect class="badge" x="440" y="352" width="72" height="22" /><text x="476" y="367" text-anchor="middle" class="badge-t">SIGNAL 2</text>
+  <text x="525" y="368" class="box-title">BGE-small Dense Cosine</text>
+  <text x="440" y="395" class="box-sub">Xenova/bge-small-en-v1.5 (384-d):</text>
+  <text x="440" y="418" class="mono">cos(embed(user), embed(founder))</text>
+  <text x="440" y="443" class="box-sub">• Captures semantic domain fit</text>
+  <text x="440" y="463" class="box-sub">  (e.g. "UPI ledger" &lt;-&gt; "FinTech")</text>
+  <text x="440" y="483" class="box-sub">• Precomputed startup vectors</text>
+
+  <line class="arrow-blue" x1="232" y1="510" x2="232" y2="545" />
+  <line class="arrow-blue" x1="587" y1="510" x2="587" y2="545" />
+
+  <!-- Step 3: Hybrid Formula -->
+  <rect class="card-dark" x="65" y="545" width="690" height="150" />
+  <text x="88" y="575" class="box-title-w">Stage 2: Hybrid Scoring Formula &amp; Stage Bias</text>
+  <text x="88" y="608" class="formula" font-size="13">Score(u,f) = 0.45·S_rare + 0.30·S_dense + 0.15·S_stage + 0.10·S_role</text>
+  <text x="88" y="640" class="box-sub-w">• S_stage(f): Seed (+1.0) &gt; Series A (+0.85) &gt; Growth (+0.55) — founders reply more at early stages</text>
+  <text x="88" y="662" class="box-sub-w">• Deduplication: Excludes founders already in OutreachEvent ("past chats")</text>
+  <text x="88" y="684" class="mono-w">Output: Top-K Ranked Founders + Transparent Match Chips (e.g. "IIT Madras • Ex-Postman • Seed")</text>
+
+  <line class="arrow-blue" x1="410" y1="695" x2="410" y2="730" />
+
+  <!-- Step 4: Grounded Fact Packet -->
+  <rect class="card-accent" x="65" y="730" width="690" height="165" />
+  <text x="88" y="760" class="box-title">Verified Evidence Packet (Passed to NLG Stage)</text>
+  <text x="88" y="785" class="box-sub">Only verified DB facts are serialized into the prompt context — zero open-web guessing:</text>
+  <text x="88" y="812" class="mono">{</text>
+  <text x="104" y="831" class="mono">  "user_facts": ["B.Tech CSE IIT Bombay", "Built Go/Postgres ledger at Intern"],</text>
+  <text x="104" y="850" class="mono">  "founder_facts": ["Co-founder @ FinStack", "Ex-Razorpay", "Hiring Founding Eng"],</text>
+  <text x="104" y="869" class="mono">  "shared_anchors": ["Payments infra", "Go + PostgreSQL"]</text>
+  <text x="88" y="886" class="mono">}</text>
+
+  <!-- Cross Arrow Stage A -> Stage B -->
+  <line class="arrow-blue" x1="755" y1="810" x2="845" y2="235" />
+
+  <!-- RIGHT COLUMN: PART 2 - GROUNDED NLG & ANTI-HALLUCINATION -->
+  <rect x="820" y="115" width="740" height="805" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="845" y="145" class="sec-label">STAGE B — ANTI-HALLUCINATION [ai.connection] GUARDRAILS</text>
+
+  <!-- Step 5: Deterministic Template -->
+  <rect class="card" x="845" y="165" width="690" height="145" />
+  <rect class="badge" x="865" y="182" width="72" height="22" /><text x="901" y="197" text-anchor="middle" class="badge-t">STEP 3</text>
+  <text x="950" y="198" class="box-title">Deterministic-First Template Hydration</text>
+  <text x="865" y="224" class="box-sub">90% of email structure uses exact DB fields; LLM ONLY fills [ai.connection]:</text>
+  <text x="865" y="250" class="mono">"Hi [founder.first_name], I noticed [company.name] is scaling [company.sector].</text>
+  <text x="865" y="270" class="mono"> [ai.connection]  &lt;-- ONLY 1-2 sentences generated by Ollama (qwen2.5:7b)</text>
+  <text x="865" y="290" class="mono"> Would love to share how I can contribute as a [user.target_role]."</text>
+
+  <line class="arrow-blue" x1="1190" y1="310" x2="1190" y2="345" />
+
+  <!-- Step 6: Ollama Constrained Generation -->
+  <rect class="card-dark" x="845" y="345" width="690" height="125" />
+  <text x="868" y="375" class="box-title-w">Constrained Local LLM Slot Generation (Ollama qwen2.5:7b)</text>
+  <text x="868" y="400" class="box-sub-w">• Temperature = 0.2  |  Max tokens = 80  |  Strict JSON: {"connection": "...", "cited_facts": [...]}</text>
+  <text x="868" y="422" class="box-sub-w">• System rule: "Cite ONLY entities present in Evidence Packet. Ban hype adjectives."</text>
+  <text x="868" y="446" class="mono-w" font-size="11">Output: "Built a Go ledger as an intern — your Razorpay-to-FinStack journey resonates."</text>
+
+  <line class="arrow-blue" x1="1190" y1="470" x2="1190" y2="505" />
+
+  <!-- Step 7: 3-Gate Verification -->
+  <rect class="card-accent" x="845" y="505" width="690" height="215" />
+  <rect class="badge" x="865" y="522" width="72" height="22" /><text x="901" y="537" text-anchor="middle" class="badge-t">STEP 4</text>
+  <text x="950" y="538" class="box-title">3-Gate Post-Generation Verifier (Before User Sees Draft)</text>
+
+  <text x="865" y="570" class="box-title" font-size="14">Gate 1: Entity Grounding Check</text>
+  <text x="865" y="590" class="box-sub">Every proper noun / company / metric in [ai.connection] must appear in Evidence Packet.</text>
+
+  <text x="865" y="622" class="box-title" font-size="14">Gate 2: Anti-Slop Linter (Regex Blocklist)</text>
+  <text x="865" y="642" class="box-sub">Rejects banned LLM clichés: "I hope this finds you well", "delve", "synergy", "rockstar".</text>
+
+  <text x="865" y="674" class="box-title" font-size="14">Gate 3: Length &amp; Tone Budget</text>
+  <text x="865" y="694" class="box-sub">Enforces 18–45 words for [ai.connection] and &lt;130 total words for higher founder reply rate.</text>
+
+  <!-- Pass / Fail Branches -->
+  <line class="arrow-green" x1="1020" y1="720" x2="1020" y2="765" />
+  <line class="arrow-red" x1="1360" y1="720" x2="1360" y2="765" />
+
+  <rect class="card-green" x="845" y="765" width="335" height="130" />
+  <text x="865" y="795" class="box-title" fill="#047857">PASS -&gt; Grounded Draft Ready</text>
+  <text x="865" y="820" class="box-sub">Saved to EmailDraft with green</text>
+  <text x="865" y="840" class="box-sub">"Verified Grounding" badge &amp;</text>
+  <text x="865" y="860" class="box-sub">highlighted [ai.connection] span.</text>
+
+  <rect class="card-red" x="1200" y="765" width="335" height="130" />
+  <text x="1220" y="795" class="box-title" fill="#be123c">FAIL -&gt; Retry / Safe Fallback</text>
+  <text x="1220" y="820" class="box-sub">1st fail: Re-prompt with violation</text>
+  <text x="1220" y="840" class="box-sub">2nd fail: Deterministic fallback</text>
+  <text x="1220" y="860" class="box-sub">sentence (0% hallucination risk).</text>
+</svg>
