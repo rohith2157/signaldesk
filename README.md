@@ -4,26 +4,36 @@
 
 SignalDesk turns a candidate's PDF resume into a ranked list of reachable **Indian Seed & Series A founders**, discovers and verifies founder emails at **$0.00 / 1,000 founders**, surfaces **rare shared human ties** (universities, past startups, niche engineering stacks, hackathons), and provides an **Instant Mode + Async Ollama** grounded drafting queue alongside a **real-time Gmail-style Mailpit-synced Inbox** (`All Mail`, `Founder Replies`, `Sent`, `Compose`, `Reply`, `Forward`, RFC 2822 Day-7 follow-ups, and attachment downloads).
 
+- **Live Deployment:** [`signaldesk-brown.vercel.app`](https://signaldesk-brown.vercel.app) (`sin1` Singapore edge + Neon PostgreSQL)
+- **One-Command Local Setup:** [`setup/`](./setup/SETUP_GUIDE.md) (`setup/setup.ps1` on Windows · `setup/setup.sh` on macOS/Linux)
+- **Architecture & Evaluation Bundle:** [`submission/`](./submission/README.md) · [`BENCHMARK_REPORT.md`](./BENCHMARK_REPORT.md)
+
 ---
 
 ## Repository Structure
 
 ```text
 signaldesk/
+├── setup/                        # Automated local setup scripts (setup.ps1, setup.sh) + SETUP_GUIDE.md
 ├── prisma/                       # PostgreSQL 18.1 schema (pg_trgm, unaccent, citext) + SQL migrations
 ├── scripts/
 │   ├── seed-india.ts             # Seeds 50 real Indian startups, 64 founders, 80 canonical entities
-│   └── benchmark-resumes.ts      # 4-run two-resume + stranger-control & Mailpit audit suite
+│   ├── benchmark-resumes.ts      # 4-run two-resume + stranger-control & Mailpit audit suite
+│   └── edge-audit.ts             # 32-assertion edge & guardrail verification suite
 ├── src/
-│   ├── app/                      # Next.js 15 App Router pages + 22 typed API routes
+│   ├── app/                      # Next.js 15 App Router pages + 22+ typed API routes
 │   │   ├── app/                  # Workspace: profiler, people, inbox, pipeline, meetings, analytics, settings
-│   │   └── api/                  # auth, profile/resume, matches, drafts, email-verify, mailpit, meetings
-│   ├── components/               # UI modules (LiveMailboxPane, InboxWorkspaceClient, PeopleDirectoryClient, etc.)
+│   │   └── api/                  # auth, profile/resume, matches, drafts, email-verify, mailpit, meetings, discover
+│   ├── components/
+│   │   ├── landing/              # CloudSky, LandingNavbar, GooeyNav, CardDeal, SpinRingStats, ArcLeadList, EnvelopeFooter, LandingQuickCommand
+│   │   └── ...                   # LiveMailboxPane, InboxWorkspaceClient, PeopleDirectoryClient, LeadDrawer
 │   ├── lib/                      # embeddings (bge-small ONNX), matcher, email-verifier, mailer, ai/
 │   └── worker/                   # FOR UPDATE SKIP LOCKED background queue + IST jittered scheduler
+├── submission/                   # Proofr assignment answers, methodology docs & Google Docs HTML export
 ├── research/                     # alphaXiv papers, OSS comparisons, MNC infra & India sourcing notes
 ├── planning/                     # Architecture specs, 10-section designs, Proofr methodology & diagrams
 ├── BENCHMARK_REPORT.md           # Observed multi-run verification report
+├── vercel.json                   # Vercel sin1 Singapore deployment + daily live discovery cron
 └── docker-compose.yml            # Local PostgreSQL 18 + Mailpit SMTP/Web sandbox
 ```
 
@@ -73,13 +83,31 @@ SignalDesk replaces commercial enrichment/verification APIs ($3.90–$185+/1,000
 
 ## Quickstart Setup
 
-### Prerequisites
-- **Node.js** `>= 22` & **pnpm** `>= 10`
+### Option A — Automated One-Command Setup (Recommended)
+
+See [`setup/SETUP_GUIDE.md`](./setup/SETUP_GUIDE.md) for full details and troubleshooting.
+
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup\setup.ps1
+```
+
+**macOS / Linux (Bash):**
+```bash
+chmod +x ./setup/setup.sh && ./setup/setup.sh
+```
+
+The script verifies Node.js/pnpm, generates `.env` with a fresh `SESSION_SECRET`, runs `pnpm install`, starts Docker services (`PostgreSQL 18` + `Mailpit`) if local ports aren't already listening, runs `pnpm run db:setup`, and executes `pnpm run typecheck` + `edge-audit`.
+
+### Option B — Manual Step-by-Step Setup
+
+#### Prerequisites
+- **Node.js** `>= 20` (`22+` recommended) & **pnpm** `>= 9`
 - **PostgreSQL 18.1** (local installation or Docker)
 - **Docker** (optional, for running PostgreSQL + Mailpit via `docker-compose.yml`) or local `mailpit.exe`
 - **Ollama** (optional, for local `qwen2.5:3b-instruct` synthesis; app works 100% in deterministic mode without it)
 
-### 1. Install Dependencies & Configure Environment
+#### 1. Install Dependencies & Configure Environment
 ```powershell
 pnpm install
 Copy-Item .env.example .env
@@ -147,4 +175,4 @@ All 4 benchmark runs (plus a 3rd "Stranger Resume" FinTech control test), `npx t
 - **1,050+ Scale Query (`/app/people`):** `1,050` ranked `MatchResult` rows returned in **`422.35 ms` cold / `390.12 ms` warm**.
 
 ### Run 4 — Live Server + Mailpit Safe-Send & Day-7 Threading
-- **Mailpit Safe-Send & RFC 2822 Threading (`5` verified messages):** Verified `X-Mapped-Safe-Mode: ["true"]`, `X-Mapped-Original-To`, `Aptos 12pt` HTML, stripped review highlight spans, real PDF attachment on initial sends (`<99385c41-b493-448b-9c3d-f0a0c8efab07@anurag.edu.in>`, `<38aa3bfe-5c5a-4cb2-8fc2-f780c2efa04a@mapped.in>`, `<c311a637-0ab1-45e8-b150-3d73c632885e@mapped.in>`), and Day-7 `In-Reply-To` / `References` follow-ups (`<f2e81f28-deab-4f0e-82db-70bed9377eba@mapped.in>`, `<5a7e14cb-f4d3-4d52-9286-421732474699@mapped.in>`) with **`0` attachments**.
+- **Mailpit Safe-Send & RFC 2822 Threading (`5` verified messages):** Verified `X-Mapped-Safe-Mode: ["true"]`, `X-Mapped-Original-To`, `Aptos 12pt` HTML, stripped review highlight spans, real PDF attachment on initial sends (`<99385c41-b493-448b-9c3d-f0a0c8efab07@signaldesk.in>`, `<38aa3bfe-5c5a-4cb2-8fc2-f780c2efa04a@mapped.in>`, `<c311a637-0ab1-45e8-b150-3d73c632885e@mapped.in>`), and Day-7 `In-Reply-To` / `References` follow-ups (`<f2e81f28-deab-4f0e-82db-70bed9377eba@mapped.in>`, `<5a7e14cb-f4d3-4d52-9286-421732474699@mapped.in>`) with **`0` attachments**.

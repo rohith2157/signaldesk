@@ -19,7 +19,7 @@ export function InstitutionMarquee() {
   const items = [...INSTITUTIONS, ...INSTITUTIONS];
 
   return (
-    <section className="border-y border-[#e6e9ee] bg-white/70 py-5 dark:border-[#2a2a2a] dark:bg-[#111111]/70 overflow-hidden">
+    <section className="border-y border-[#e6e9ee] bg-white py-5 dark:border-[#2a2a2a] dark:bg-[#111111] overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-3 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5f6672] dark:text-[#a8a8a8]">
           Canonical entity matching tuned for Indian campuses, cohorts &amp; startups

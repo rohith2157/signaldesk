@@ -211,3 +211,12 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+
+@keyframes sailboat-bob {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.5deg);
+  }
+}
