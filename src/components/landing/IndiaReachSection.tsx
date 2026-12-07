@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ChevronDown, Database, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { ChevronDown, Database, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { EnvelopeFooter } from "@/components/ui/envelope-footer";
 
 const HUBS = [
   { name: "Bengaluru", count: "22+ Startups", x: 175, y: 268 },
@@ -193,53 +193,7 @@ export function IndiaReachSection() {
         </div>
       </section>
 
-      {/* Night Closing Band (#0b1330 matching mpped.com) */}
-      <footer
-        className="mt-8 text-white"
-        style={{
-          background: "linear-gradient(180deg, #1b2d63 0%, #0b1638 45%, #050a1d 100%)",
-        }}
-      >
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6">
-          <h2 className="font-serif text-[36px] sm:text-[48px] font-semibold leading-tight">
-            Upload your resume and see your founder map.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#cbd5e1]">
-            Zero paid APIs. Local PostgreSQL 18 + BGE-small + Mailpit Safe-Send ready out of the box.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#0032ff] px-6 py-3 text-[14px] font-semibold text-white hover:bg-[#0028cc] transition-colors"
-            >
-              <span>Open Demo Workspace</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-2 rounded-[10px] border border-white/25 bg-white/10 px-5 py-3 text-[14px] font-medium text-white hover:bg-white/15 transition-colors"
-            >
-              <Lock className="h-4 w-4" />
-              <span>Create Account</span>
-            </Link>
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[12px] text-[#94a3b8]">
-            <span>SignalDesk · High-Intent Indian Startup Discovery &amp; Grounded Outreach</span>
-            <div className="flex items-center gap-5">
-              <Link href="/login" className="hover:text-white">
-                Login
-              </Link>
-              <Link href="/register" className="hover:text-white">
-                Register
-              </Link>
-              <Link href="/app/profiler" className="hover:text-white">
-                Profiler
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <EnvelopeFooter />
     </>
   );
 }

@@ -43,8 +43,9 @@ export function LandingNavbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e4e4e7]/80 bg-white/85 backdrop-blur-md dark:border-[#2a2a2a]/80 dark:bg-[#050505]/85">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <>
+      <header className="fixed top-0 inset-x-0 z-50 border-b border-[#e4e4e7]/85 bg-white/90 backdrop-blur-md dark:border-[#2a2a2a]/85 dark:bg-[#050505]/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <BrandLogo href="/" />
 
         <div className="hidden md:flex items-center">
@@ -98,5 +99,7 @@ export function LandingNavbar() {
         </div>
       </div>
     </header>
+    <div className="h-16" aria-hidden="true" />
+  </>
   );
 }
