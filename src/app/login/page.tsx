@@ -133,7 +133,7 @@ function LoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@anurag.edu.in"
+              placeholder="you@company.com"
               className="mt-1.5 w-full rounded-[9px] border border-[#e6e9ee] bg-[#f3f5f8]/50 px-3.5 py-2.5 text-[14px] text-[#14171c] focus:border-[#0032ff] focus:bg-white focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#f5f5f5]"
             />
           </div>
@@ -172,7 +172,7 @@ function LoginForm() {
       </div>
 
       <p className="text-center text-[12px] text-[#99a0ab]">
-        Local-first Auth · Mailpit Safe-Send Enabled by Default
+        SignalDesk Auth · Cloud Safe-Send Sandbox Default
       </p>
     </div>
   );

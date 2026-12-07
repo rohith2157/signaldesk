@@ -2,7 +2,7 @@ const INSTITUTIONS = [
   "IIT Bombay",
   "IIIT Hyderabad",
   "IIT Madras",
-  "Anurag University",
+  "IIT Guwahati",
   "BITS Pilani",
   "IIT Delhi",
   "NIT Surathkal",
@@ -11,7 +11,7 @@ const INSTITUTIONS = [
   "IIT Roorkee",
   "DTU Delhi",
   "JNTUH Hyderabad",
-  "Swecha / Viswam.AI",
+  "IISc Bengaluru",
   "Smart India Hackathon",
 ];
 

@@ -4,14 +4,14 @@ import { useState } from "react";
 import { CheckCircle2, FileText, Mail, ShieldCheck, Sparkles, Users } from "lucide-react";
 
 const SAMPLE_PROFILES = {
-  rohith: {
-    name: "Maheshwaram Rohith",
-    school: "Anurag University, Hyderabad",
-    major: "B.Tech CSE (AI & ML) · '26",
-    hometown: "Hyderabad, Telangana",
-    languages: "Telugu, Hindi",
+  fullstack: {
+    name: "Arjun Mehta",
+    school: "IIIT Hyderabad",
+    major: "B.Tech CSE · '25",
+    hometown: "Bengaluru, Karnataka",
+    languages: "Hindi, English",
     nicheTech: ["Multi-Agent QA & Testing", "WebRTC & P2P Mesh", "ONNX & Edge Inference", "LiveKit & Voice AI"],
-    clubs: ["Swecha / Viswam.AI", "Avinya Hackathon", "SIH", "LeetCode 1000+"],
+    clubs: ["Open Source Guild", "Robotics Club", "SIH Finalist", "Systems Lab"],
     topFounder: {
       rank: 1,
       name: "Rukmangada Kandyala",
@@ -22,17 +22,17 @@ const SAMPLE_PROFILES = {
       tie: "Multi-Agent QA & Testing",
       extraTies: 7,
       confidence: 85,
-      subject: "Rohith x Testsigma | Multi-Agent QA & Testing",
+      subject: "Arjun x Testsigma | Multi-Agent QA & Testing",
       bridge:
-        "Noticed Testsigma builds AI-powered test automation using Multi-Agent QA & Testing, which aligns closely with my Playwright + LangGraph work from Hyderabad.",
+        "Noticed Testsigma builds AI-powered test automation using Multi-Agent QA & Testing, which aligns closely with the Playwright + LangGraph pipeline I built.",
     },
   },
-  dheeraj: {
-    name: "Kandoji Dheeraj",
-    school: "Anurag University, Hyderabad",
-    major: "B.Tech CSE · '26",
-    hometown: "Warangal / Hyderabad",
-    languages: "Telugu, Hindi",
+  backend: {
+    name: "Diya Nair",
+    school: "IIT Madras",
+    major: "B.Tech CS · '25",
+    hometown: "Kochi / Bengaluru",
+    languages: "Malayalam, English",
     nicheTech: ["Spring Boot Microservices", "RAG & MCP Agents", "Behavioral Biometrics & UPI", "n8n & WhatsApp Automation"],
     clubs: ["SIH Finalist", "Hackathons", "Open Source"],
     topFounder: {
@@ -54,7 +54,7 @@ const SAMPLE_PROFILES = {
 
 export function InteractiveShowcase() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [sample, setSample] = useState<"rohith" | "dheeraj">("rohith");
+  const [sample, setSample] = useState<"fullstack" | "backend">("fullstack");
   const active = SAMPLE_PROFILES[sample];
 
   return (
@@ -73,25 +73,25 @@ export function InteractiveShowcase() {
         <div className="inline-flex items-center gap-1.5 rounded-[11px] border border-[#e6e9ee] bg-white p-1 dark:border-[#2a2a2a] dark:bg-[#111111]">
           <button
             type="button"
-            onClick={() => setSample("rohith")}
+            onClick={() => setSample("fullstack")}
             className={`rounded-[8px] px-3 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer ${
-              sample === "rohith"
+              sample === "fullstack"
                 ? "bg-[#0032ff] text-white"
                 : "text-[#5f6672] hover:text-[#14171c] dark:text-[#a8a8a8] dark:hover:text-white"
             }`}
           >
-            Sample: Rohith
+            Sample: AI Builder
           </button>
           <button
             type="button"
-            onClick={() => setSample("dheeraj")}
+            onClick={() => setSample("backend")}
             className={`rounded-[8px] px-3 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer ${
-              sample === "dheeraj"
+              sample === "backend"
                 ? "bg-[#0032ff] text-white"
                 : "text-[#5f6672] hover:text-[#14171c] dark:text-[#a8a8a8] dark:hover:text-white"
             }`}
           >
-            Sample: Dheeraj
+            Sample: Systems Intern
           </button>
         </div>
       </div>

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { GooeyNav, useUiTheme, type GooeyNavItem } from "@/components/ui/GooeyNav";
 
 const NAV_ITEMS = [
   { href: "/app/profiler", label: "Profiler", icon: UserCheck },
@@ -27,6 +28,15 @@ const NAV_ITEMS = [
   { href: "/app/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/app/settings", label: "Settings", icon: Settings },
 ];
+
+const GOOEY_APP_ITEMS: GooeyNavItem[] = NAV_ITEMS.map((item) => {
+  const Icon = item.icon;
+  return {
+    label: item.label,
+    href: item.href,
+    icon: <Icon strokeWidth={2} />,
+  };
+});
 
 export function AppShell({
   user,
@@ -43,8 +53,14 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const uiTheme = useUiTheme();
   const [sandboxReady, setSandboxReady] = useState<boolean | null>(null);
   const [sandboxLabel, setSandboxLabel] = useState<"Mailpit" | "Cloud">("Cloud");
+
+  const activeNavIndex = Math.max(
+    0,
+    NAV_ITEMS.findIndex((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
+  );
 
   useEffect(() => {
     fetch("/api/health")
@@ -68,10 +84,34 @@ export function AppShell({
     <div className="min-h-screen flex flex-col bg-[#f3f5f8] text-[#14171c] dark:bg-[#050505] dark:text-[#f5f5f5]">
       <header className="sticky top-0 z-40 border-b border-[#e6e9ee] bg-white/90 backdrop-blur-lg shadow-[0_1px_0_rgba(20,23,28,0.04)] dark:border-[#2a2a2a] dark:bg-[#111111]/90">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-5 overflow-x-auto">
+          <div className="flex items-center gap-4 min-w-0">
             <BrandLogo href="/app/people" size="sm" />
 
-            <nav className="flex items-center gap-1">
+            {/* Desktop GooeyNav (unclipped vertical stage for WebGL droplets) */}
+            <div className="hidden lg:flex items-center">
+              <GooeyNav
+                items={GOOEY_APP_ITEMS}
+                activeIndex={activeNavIndex}
+                theme={uiTheme}
+                color="#0032ff"
+                activeTextColor="#ffffff"
+                size="sm"
+                frame={false}
+                particleCount={14}
+                spread={48}
+                animationTime={550}
+                timeVariance={240}
+                gooeyness={0.5}
+                wobble={0.45}
+                hoverEffect={true}
+                onChange={(_idx, item) => {
+                  if (item.href) router.push(item.href);
+                }}
+              />
+            </div>
+
+            {/* Compact mobile/tablet pill nav */}
+            <nav className="flex lg:hidden items-center gap-1 overflow-x-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -79,9 +119,9 @@ export function AppShell({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-[#e9edff] text-[#0032ff] font-semibold dark:bg-[#172452] dark:text-[#9db1ff]"
+                        ? "bg-[#0032ff] text-white font-semibold"
                         : "text-[#5f6672] hover:bg-[#eef1f5] hover:text-[#14171c] dark:text-[#a8a8a8] dark:hover:bg-[#1b1f2a] dark:hover:text-white"
                     }`}
                   >

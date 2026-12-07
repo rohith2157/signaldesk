@@ -5,6 +5,7 @@ import { LandingNavbar } from "@/components/landing/LandingNavbar";
 import { InstitutionMarquee } from "@/components/landing/InstitutionMarquee";
 import { InteractiveShowcase } from "@/components/landing/InteractiveShowcase";
 import { IndiaReachSection } from "@/components/landing/IndiaReachSection";
+import { BlurHighlight } from "@/components/ui/BlurHighlight";
 
 export default function HomePage() {
   return (
@@ -12,60 +13,85 @@ export default function HomePage() {
       <CloudSky />
       <LandingNavbar />
 
-      {/* Hero Section */}
+      {/* Open Full-Bleed Matrix Trail Hero */}
       <main>
-        <section className="mx-auto max-w-5xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0032ff]/20 bg-white/85 px-3.5 py-1.5 text-[12px] font-semibold text-[#0032ff] shadow-xs backdrop-blur-sm dark:border-[#9db1ff]/25 dark:bg-[#111111]/85 dark:text-[#9db1ff]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>SignalDesk · Zero-Paid-API Startup Intelligence &amp; Grounded Outreach</span>
+        <section className="relative mx-auto max-w-5xl px-4 pt-20 pb-16 text-center sm:px-6 sm:pt-28 sm:pb-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-white/95 px-3.5 py-1.5 text-[12px] font-medium text-[#09090b] shadow-xs backdrop-blur-xs transition-colors duration-200 ease-out dark:border-[#2a2a2a] dark:bg-[#111111]/95 dark:text-[#f5f5f5]">
+            <Sparkles className="h-3.5 w-3.5 text-[#0032ff] dark:text-[#9db1ff]" strokeWidth={2} />
+            <span>SignalDesk · Grounded Startup Outreach</span>
           </div>
 
-          <h1 className="mx-auto mt-6 max-w-4xl font-serif text-[44px] sm:text-[62px] lg:text-[74px] font-semibold leading-[1.06] tracking-tight text-[#14171c] dark:text-[#f5f5f5]">
+          <h1 className="mx-auto mt-6 max-w-4xl font-serif text-[44px] sm:text-[62px] lg:text-[72px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#09090b] dark:text-[#ffffff]">
             High-Intent Founder Outreach for Indian Startups
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-[16px] sm:text-[18px] leading-relaxed text-[#5f6672] dark:text-[#a8a8a8]">
-            Turn your PDF resume into ranked Seed &amp; Series A Indian founders in under a second, verify emails at{" "}
-            <span className="font-semibold text-[#14171c] dark:text-white">$0.00 / 1,000</span>, and send strictly grounded{" "}
-            <code className="rounded bg-[#e9edff] px-1.5 py-0.5 font-mono text-[13px] text-[#0032ff] dark:bg-[#172452] dark:text-[#9db1ff]">
+          <p className="mx-auto mt-5 max-w-xl text-[16px] sm:text-[17.5px] leading-[1.7] text-[#52525b] dark:text-[#a8a8a8]">
+            Turn your PDF resume into ranked Seed &amp; Series A founder matches in under a second, verify emails free, and draft strictly factual{" "}
+            <code className="rounded-md bg-[#eef2ff] px-1.5 py-0.5 font-mono text-[12.5px] font-medium text-[#0032ff] dark:bg-[#172452] dark:text-[#9db1ff]">
               [ai.connection]
             </code>{" "}
-            emails in <span className="font-semibold text-[#14171c] dark:text-white">Aptos 12pt</span>.
+            emails.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#0032ff] px-6 py-3 text-[15px] font-semibold text-white shadow-sm hover:bg-[#0028cc] transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0032ff] px-6 py-3 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#0028cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0032ff] focus-visible:ring-offset-2"
             >
               <span>Launch Demo Workspace</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
             </Link>
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 rounded-[10px] border border-[#e6e9ee] bg-white px-5 py-3 text-[15px] font-medium text-[#14171c] hover:border-[#cfd5dd] dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#f5f5f5] transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-white px-6 py-3 text-[14px] font-medium text-[#09090b] shadow-2xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#d4d4d8] hover:bg-[#fafafa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0032ff] focus-visible:ring-offset-2 dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#f5f5f5] dark:hover:bg-[#18181b]"
             >
               <span>Upload Your Resume</span>
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] font-medium text-[#5f6672] dark:text-[#a8a8a8]">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] font-medium text-[#52525b] dark:text-[#a8a8a8]">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-              50 Real Indian Startups · 64 Founders (YC, Surge, Atoms, HN)
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" strokeWidth={2} />
+              50 Real Indian Startups · 64 Founders
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-[#0032ff] dark:text-[#9db1ff]" />
-              FActScore Grounding + Anti-Slop Linter + Async Ollama AI
+              <ShieldCheck className="h-3.5 w-3.5 text-[#0032ff] dark:text-[#9db1ff]" strokeWidth={2} />
+              FActScore Grounding + Anti-Slop Linter
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-              Mailpit Safe-Send Sandbox Default
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" strokeWidth={2} />
+              Cloud Safe-Send Sandbox Default
             </span>
           </div>
         </section>
 
         <InstitutionMarquee />
+
+        {/* Concept Narrative (Blur Highlight Reveal) */}
+        <section className="border-b border-[#e4e4e7]/80 bg-white py-14 sm:py-16 dark:border-[#2a2a2a] dark:bg-[#09090b]">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525b] dark:text-[#a8a8a8] mb-4">
+              Built for high-trust Indian cold outreach
+            </p>
+            <BlurHighlight
+              className="font-serif text-[22px] sm:text-[27px] leading-[1.58] tracking-[-0.015em] text-[#09090b] dark:text-[#f5f5f5]"
+              segments={[
+                { text: "Cold emails fail when they sound templated. SignalDesk parses your PDF into " },
+                { text: "3-Facet Semantic Vectors", highlight: true },
+                { text: ", ranks Indian startups via " },
+                { text: "IDF Rarity Weighting", highlight: true },
+                { text: ", pulls fresh founders with " },
+                { text: "Live Startup Discovery", highlight: true },
+                { text: ", and drafts notes anchored by " },
+                { text: "FActScore Grounding", highlight: true },
+                { text: "—tested safely inside our " },
+                { text: "Cloud Safe-Send", highlight: true },
+                { text: " sandbox." },
+              ]}
+            />
+          </div>
+        </section>
+
         <InteractiveShowcase />
         <IndiaReachSection />
       </main>

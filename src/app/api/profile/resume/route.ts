@@ -1,5 +1,4 @@
 import crypto from "node:crypto";
-import fs from "node:fs/promises";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
@@ -11,10 +10,11 @@ import { discoverLiveStartupsForCandidate } from "@/lib/live-discovery";
 
 export const runtime = "nodejs";
 
+type SampleKey = "fullstack_ai" | "backend_systems";
+
 const SAMPLE_RESUMES: Record<
-  "rohith" | "dheeraj",
+  SampleKey,
   {
-    filePath: string;
     fileName: string;
     defaultHometown: string;
     defaultHighSchool: string;
@@ -22,41 +22,46 @@ const SAMPLE_RESUMES: Record<
     fallbackText: string;
   }
 > = {
-  rohith: {
-    filePath: "C:\\Users\\Rohith\\Downloads\\resume\\Maheshwaram_Rohith_Resume.pdf",
-    fileName: "Maheshwaram_Rohith_Resume.pdf",
-    defaultHometown: "Hyderabad, Telangana",
-    defaultHighSchool: "Narayana Junior College, Hyderabad",
+  fullstack_ai: {
+    fileName: "FullStack_AI_Sample.pdf",
+    defaultHometown: "Bengaluru, Karnataka",
+    defaultHighSchool: "National Public School, Bengaluru",
     defaultOutsideBio:
-      "Swecha / Viswam.AI open-source contributor, Avinya Hackathon winner, Smart India Hackathon (SIH) finalist, LeetCode 1000+ problems, Telugu & Hindi.",
-    fallbackText: `Maheshwaram Rohith
-B.Tech Computer Science and Engineering (AI & ML), Anurag University, Hyderabad (2022 - 2026)
-Location: Hyderabad, Telangana | Languages: Telugu, Hindi, English
+      "Open-source LLM contributor, Smart India Hackathon (SIH) finalist, competitive programmer, distance running.",
+    fallbackText: `Arjun Mehta
+B.Tech Computer Science and Engineering, IIIT Hyderabad (2021 - 2025)
+Location: Bengaluru, Karnataka | Languages: Hindi, English
 PROJECTS
 - Multi-Agent QA & Testing Engine: Built an autonomous Playwright + LangGraph multi-agent QA pipeline with self-healing DOM selectors and RAG trace verification.
 - Edge ONNX Inference & WebRTC P2P Mesh: Engineered browser-side quantized ONNX runtime paired with low-latency WebRTC P2P mesh signaling and Rapier2D physics simulations.
-- Indic Voice & Swecha / Viswam.AI Workflows: Shipped Telugu voice AI agents using LiveKit and n8n WhatsApp automation for grassroots builders.
+- Indic Voice & Conversational Workflows: Shipped real-time voice AI agents using LiveKit and n8n WhatsApp automation for startups.
 ACHIEVEMENTS & ACTIVITIES
-- Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, LeetCode 1000+ problems solved, Swecha / Viswam.AI contributor.`,
+- Smart India Hackathon (SIH) Finalist, Open Source Contributor, Robotics & AI Club.`,
   },
-  dheeraj: {
-    filePath: "C:\\Users\\Rohith\\Downloads\\resume\\Kandoji_Dheeraj_Resume.pdf",
-    fileName: "Kandoji_Dheeraj_Resume.pdf",
-    defaultHometown: "Warangal / Hyderabad, Telangana",
-    defaultHighSchool: "Sri Chaitanya Junior College, Hyderabad",
+  backend_systems: {
+    fileName: "Backend_Systems_Sample.pdf",
+    defaultHometown: "Pune, Maharashtra",
+    defaultHighSchool: "Delhi Public School, Pune",
     defaultOutsideBio:
-      "Smart India Hackathon (SIH) finalist, Spring Boot microservices & UPI behavioral biometrics builder, open-source RAG & MCP agent workflows, Telugu & Hindi.",
-    fallbackText: `Kandoji Dheeraj
-B.Tech Computer Science and Engineering, Anurag University, Hyderabad (2022 - 2026)
-Location: Hyderabad, Telangana | Languages: Telugu, Hindi, English
+      "Smart India Hackathon (SIH) finalist, Spring Boot microservices & UPI behavioral biometrics builder, open-source RAG & MCP agent workflows.",
+    fallbackText: `Diya Nair
+B.Tech Computer Science and Engineering, IIT Madras (2021 - 2025)
+Location: Pune, Maharashtra | Languages: Malayalam, Hindi, English
 PROJECTS
 - Behavioral Biometrics & UPI Fraud Shield: Built keystroke dynamics & transaction anomaly scoring on Spring Boot Microservices and PostgreSQL for UPI payments.
 - RAG & MCP Enterprise Agent Orchestrator: Built MCP tool-calling server and hybrid RAG pipeline with n8n & WhatsApp Automation triggers.
 - Real-Time Distributed Telemetry Service: Engineered Go Distributed Systems & Kafka telemetry pipeline for high-throughput microservices.
 ACHIEVEMENTS & ACTIVITIES
-- Smart India Hackathon (SIH) Finalist, Open Source Maintainer, Hackathons, LeetCode problem solver.`,
+- Smart India Hackathon (SIH) Finalist, Open Source Maintainer, Hackathons.`,
   },
 };
+
+function normalizeSampleId(raw: string): SampleKey | null {
+  const s = raw.trim().toLowerCase();
+  if (s === "fullstack_ai" || s === "rohith") return "fullstack_ai";
+  if (s === "backend_systems" || s === "dheeraj") return "backend_systems";
+  return null;
+}
 
 export async function POST(req: Request) {
   try {
@@ -74,12 +79,12 @@ export async function POST(req: Request) {
     let outsideWorkBio = "";
     let targetRoles: string[] = [];
     let targetSectors: string[] = [];
-    let sampleId: "rohith" | "dheeraj" | null = null;
+    let sampleId: SampleKey | null = null;
 
     if (contentType.includes("multipart/form-data")) {
       const formData = await req.formData();
       const file = formData.get("file");
-      const rawSample = String(formData.get("sampleResumeId") || "").trim().toLowerCase();
+      const rawSample = String(formData.get("sampleResumeId") || "");
       hometown = String(formData.get("hometown") || "").trim();
       highSchool = String(formData.get("highSchool") || "").trim();
       outsideWorkBio = String(formData.get("outsideWorkBio") || "").trim();
@@ -88,9 +93,7 @@ export async function POST(req: Request) {
       if (rolesRaw) targetRoles = rolesRaw.split(",").map((s) => s.trim()).filter(Boolean);
       if (sectorsRaw) targetSectors = sectorsRaw.split(",").map((s) => s.trim()).filter(Boolean);
 
-      if (rawSample === "rohith" || rawSample === "dheeraj") {
-        sampleId = rawSample;
-      }
+      sampleId = normalizeSampleId(rawSample);
 
       if (file instanceof File && file.size > 0) {
         resumeFileName = file.name || "resume.pdf";
@@ -108,8 +111,7 @@ export async function POST(req: Request) {
         targetRoles?: string[];
         targetSectors?: string[];
       };
-      const rawSample = (body.sampleResumeId || "").trim().toLowerCase();
-      if (rawSample === "rohith" || rawSample === "dheeraj") sampleId = rawSample;
+      sampleId = normalizeSampleId(body.sampleResumeId || "");
       if (body.resumeText) resumeText = body.resumeText;
       hometown = (body.hometown || "").trim();
       highSchool = (body.highSchool || "").trim();
@@ -125,14 +127,8 @@ export async function POST(req: Request) {
       if (!highSchool) highSchool = spec.defaultHighSchool;
       if (!outsideWorkBio) outsideWorkBio = spec.defaultOutsideBio;
 
-      try {
-        const diskBuf = await fs.readFile(spec.filePath);
-        resumeFileHash = crypto.createHash("sha256").update(diskBuf).digest("hex");
-        resumeText = await parseResumePdfBuffer(diskBuf);
-      } catch {
-        resumeText = spec.fallbackText;
-        resumeFileHash = crypto.createHash("sha256").update(resumeText).digest("hex");
-      }
+      resumeText = spec.fallbackText;
+      resumeFileHash = crypto.createHash("sha256").update(resumeText).digest("hex");
     }
 
     if (!resumeText || resumeText.trim().length < 50) {

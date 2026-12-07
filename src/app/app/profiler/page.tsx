@@ -31,7 +31,7 @@ export default function ProfilerPage() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [sampleId, setSampleId] = useState<"rohith" | "dheeraj" | null>(null);
+  const [sampleId, setSampleId] = useState<"fullstack_ai" | "backend_systems" | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
   const [hometown, setHometown] = useState("");
@@ -117,7 +117,7 @@ export default function ProfilerPage() {
     setSampleId(null);
   };
 
-  const runExtractionAndMatch = async (overrideSample?: "rohith" | "dheeraj") => {
+  const runExtractionAndMatch = async (overrideSample?: "fullstack_ai" | "backend_systems") => {
     const activeSample = overrideSample ?? sampleId;
     if (!selectedFile && !activeSample) {
       setError("Upload a PDF resume or pick one of the 1-click Sample Resumes first.");
@@ -131,7 +131,7 @@ export default function ProfilerPage() {
     setCubeStatus("Extracting PDF text via unpdf & scrubbing PII...");
     setLogs([
       activeSample
-        ? `Loaded sample resume: ${activeSample === "rohith" ? "Maheshwaram_Rohith_Resume.pdf" : "Kandoji_Dheeraj_Resume.pdf"}`
+        ? `Loaded sample resume: ${activeSample === "fullstack_ai" ? "FullStack_AI_Sample.pdf" : "Backend_Systems_Sample.pdf"}`
         : `Uploaded ${selectedFile?.name} (${Math.round((selectedFile?.size || 0) / 1024)} KB)`,
       "OWASP LLM02 PII Scrubber initialized (PAN / Aadhaar / Phone redaction)",
     ]);
@@ -215,18 +215,18 @@ export default function ProfilerPage() {
     }
   };
 
-  const loadSample = (id: "rohith" | "dheeraj") => {
+  const loadSample = (id: "fullstack_ai" | "backend_systems") => {
     setSampleId(id);
     setSelectedFile(null);
-    if (id === "rohith") {
-      setHometown("Hyderabad, Telangana");
-      setHighSchool("Narayana Junior College, Hyderabad");
+    if (id === "fullstack_ai") {
+      setHometown("Bengaluru, Karnataka");
+      setHighSchool("National Public School, Bengaluru");
       setOutsideWorkBio(
-        "Swecha / Viswam.AI contributor, Avinya Hackathon winner, Smart India Hackathon (SIH) finalist, LeetCode 1000+."
+        "Open-source LLM contributor, Smart India Hackathon (SIH) finalist, competitive programmer, distance running."
       );
     } else {
-      setHometown("Warangal / Hyderabad, Telangana");
-      setHighSchool("Sri Chaitanya Junior College, Hyderabad");
+      setHometown("Pune, Maharashtra");
+      setHighSchool("Delhi Public School, Pune");
       setOutsideWorkBio(
         "Smart India Hackathon (SIH) finalist, Spring Boot microservices, behavioral biometrics & UPI security, RAG & MCP agents."
       );
@@ -266,23 +266,23 @@ export default function ProfilerPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => loadSample("rohith")}
+            onClick={() => loadSample("fullstack_ai")}
             disabled={submitting}
-            data-testid="sample-rohith-btn"
+            data-testid="sample-fullstack-btn"
             className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#0032ff]/30 bg-[#e9edff] px-3.5 py-2 text-[12.5px] font-semibold text-[#0032ff] hover:bg-[#dbe2ff] dark:border-[#9db1ff]/30 dark:bg-[#172452] dark:text-[#9db1ff] transition-colors cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Load Sample: Maheshwaram Rohith</span>
+            <span>Load Sample: Full-Stack AI Builder</span>
           </button>
           <button
             type="button"
-            onClick={() => loadSample("dheeraj")}
+            onClick={() => loadSample("backend_systems")}
             disabled={submitting}
-            data-testid="sample-dheeraj-btn"
+            data-testid="sample-backend-btn"
             className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#e6e9ee] bg-white px-3.5 py-2 text-[12.5px] font-semibold text-[#14171c] hover:border-[#0032ff]/40 dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#f5f5f5] transition-colors cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#0032ff] dark:text-[#9db1ff]" />
-            <span>Load Sample: Kandoji Dheeraj</span>
+            <span>Load Sample: Backend Systems Intern</span>
           </button>
         </div>
       </div>
@@ -348,7 +348,7 @@ export default function ProfilerPage() {
                     Drop your PDF resume here, or click to browse
                   </p>
                   <p className="text-[12px] text-[#5f6672] dark:text-[#a8a8a8]">
-                    Parsed locally via unpdf + OWASP PII scrubber · Never leaves localhost
+                    Parsed via unpdf + OWASP PII scrubber · Auto-redacted before AI &amp; storage
                   </p>
                 </div>
               )}
@@ -366,7 +366,7 @@ export default function ProfilerPage() {
                 type="text"
                 value={hometown}
                 onChange={(e) => setHometown(e.target.value)}
-                placeholder="e.g., Hyderabad, Telangana"
+                placeholder="e.g., Bengaluru, Karnataka"
                 className="mt-1.5 w-full rounded-[9px] border border-[#e6e9ee] bg-[#f3f5f8]/50 px-3.5 py-2 text-[13.5px] text-[#14171c] focus:border-[#0032ff] focus:bg-white focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#f5f5f5]"
               />
             </div>
@@ -380,7 +380,7 @@ export default function ProfilerPage() {
                 type="text"
                 value={highSchool}
                 onChange={(e) => setHighSchool(e.target.value)}
-                placeholder="e.g., Narayana Junior College"
+                placeholder="e.g., Delhi Public School, Koramangala"
                 className="mt-1.5 w-full rounded-[9px] border border-[#e6e9ee] bg-[#f3f5f8]/50 px-3.5 py-2 text-[13.5px] text-[#14171c] focus:border-[#0032ff] focus:bg-white focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#f5f5f5]"
               />
             </div>
@@ -395,7 +395,7 @@ export default function ProfilerPage() {
               rows={3}
               value={outsideWorkBio}
               onChange={(e) => setOutsideWorkBio(e.target.value)}
-              placeholder="e.g., Swecha / Viswam.AI open-source sprints, Avinya Hackathon, SIH, LeetCode, Telugu, chess, badminton..."
+              placeholder="e.g., Open-source contributor, hackathon finalist, robotics club, chess, distance running..."
               className="mt-1.5 w-full rounded-[9px] border border-[#e6e9ee] bg-[#f3f5f8]/50 px-3.5 py-2 text-[13.5px] text-[#14171c] focus:border-[#0032ff] focus:bg-white focus:outline-none dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#f5f5f5]"
             />
           </div>

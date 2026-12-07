@@ -1122,7 +1122,7 @@ export function InboxWorkspaceClient({
                 required
                 value={composeSubject}
                 onChange={(e) => setComposeSubject(e.target.value)}
-                placeholder="Rohith x Startup | Quick Engineering Note"
+                placeholder="Alex x Startup | Quick Engineering Note"
                 className="w-full rounded-[9px] border border-[#e6e9ee] bg-[#f3f5f8]/50 px-3 py-2 text-[13px] font-semibold dark:border-[#2a2a2a] dark:bg-[#1b1f2a]"
               />
             </div>

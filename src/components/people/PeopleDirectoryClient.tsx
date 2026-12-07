@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { FounderProfileDrawer, type PeopleMatchRow } from "./FounderProfileDrawer";
 import { ScoreBreakdownPopover } from "./ScoreBreakdownPopover";
+import { ArcLeadList } from "./ArcLeadList";
 
 const columnHelper = legacyCreateColumnHelper<PeopleMatchRow>();
 
@@ -62,6 +63,7 @@ export function PeopleDirectoryClient({
   const [generating, setGenerating] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
+  const [showArc, setShowArc] = useState(true);
 
   const fetchMatches = useCallback(async () => {
     const res = await fetch("/api/matches?hideExecs=false");
@@ -463,6 +465,18 @@ export function PeopleDirectoryClient({
           </button>
           <button
             type="button"
+            onClick={() => setShowArc((s) => !s)}
+            className={`inline-flex items-center gap-1.5 rounded-[9px] border px-3 py-2 text-[12.5px] font-semibold transition-colors cursor-pointer ${
+              showArc
+                ? "border-[#0032ff]/35 bg-[#e9edff]/70 text-[#0032ff] dark:bg-[#172452] dark:text-[#9db1ff]"
+                : "border-[#e6e9ee] bg-white text-[#5f6672] hover:text-[#14171c] dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#a8a8a8]"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>{showArc ? "Hide Arc Spotlight" : "Arc Spotlight"}</span>
+          </button>
+          <button
+            type="button"
             onClick={() => void handleQueueDrafts(Array.from(selectedIds))}
             disabled={selectedIds.size === 0 || generating}
             data-testid="generate-drafts-btn"
@@ -569,6 +583,17 @@ export function PeopleDirectoryClient({
           </button>
         )}
       </div>
+
+      {/* Arc Lead Spotlight (Interactive Curved Rail + Lead Preview) */}
+      {showArc && filteredRows.length > 0 && (
+        <ArcLeadList
+          rows={filteredRows}
+          selectedIds={selectedIds}
+          onToggleSelect={toggleSelect}
+          onInspect={(row) => setDrawerRow(row)}
+          onGenerateSingle={(id) => void handleQueueDrafts([id])}
+        />
+      )}
 
       {/* Virtualized @tanstack/react-table + @tanstack/react-virtual Table */}
       <div className="rounded-[14px] border border-[#e6e9ee] bg-white overflow-hidden shadow-xs dark:border-[#2a2a2a] dark:bg-[#111111]">

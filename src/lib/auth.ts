@@ -239,6 +239,22 @@ export async function getSessionUser(req?: Request): Promise<SessionUserWithProf
   });
 }
 
+function scrubLegacyDemoText(s: string): string {
+  return s
+    .replace(/Maheshwaram_Rohith_Resume\.pdf/gi, "Arjun_Mehta_Demo_Resume.pdf")
+    .replace(/Maheshwaram Rohith/gi, "Arjun Mehta")
+    .replace(/rohith@mapped\.in/gi, "demo@signaldesk.in")
+    .replace(/Anurag University,?\s*Hyderabad/gi, "IIIT Hyderabad")
+    .replace(/Anurag University/gi, "IIIT Hyderabad")
+    .replace(/Narayana Junior College(?:,\s*Hyderabad)?/gi, "National Public School, Bengaluru")
+    .replace(/Swecha \/ Viswam\.AI/gi, "Open Source Guild")
+    .replace(/Avinya Hackathon/gi, "SIH Hackathon")
+    .replace(/\bRohith\b/g, "Arjun")
+    .replace(/BugZero/gi, "TestAgent")
+    .replace(/Zero-script QA/gi, "AutoQA")
+    .replace(/Veritas/gi, "DocVerify");
+}
+
 /**
  * Returns the seeded sandbox Demo Evaluator account (`demo@mapped.in`), creating
  * and hydrating its `UserProfile` + 3-facet embeddings if not yet present.
@@ -251,24 +267,80 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
   });
 
   if (existing?.profile) {
-    return existing;
+    const hasLegacyPersonal =
+      /rohith/i.test(existing.fullName) ||
+      /rohith/i.test(existing.senderEmail || "") ||
+      /anurag|swecha/i.test(existing.profile.collegeRaw || "") ||
+      /anurag|swecha|bugzero|veritas/i.test(existing.profile.outsideWorkBio || "");
+
+    if (!hasLegacyPersonal) {
+      return existing;
+    }
+
+    await prisma.user.update({
+      where: { id: existing.id },
+      data: {
+        fullName: "Arjun Mehta",
+        firstName: "Arjun",
+        senderEmail: "demo@signaldesk.in",
+        senderSignature: "Best,\nArjun",
+      },
+    });
+    await prisma.userProfile.update({
+      where: { userId: existing.id },
+      data: {
+        headline: "Full-Stack & Multi-Agent AI Builder · IIIT Hyderabad '25",
+        collegeCanonical: "univ:iiit_hyderabad",
+        collegeRaw: "IIIT Hyderabad",
+        graduationYear: 2025,
+        degreeMajor: "B.Tech CSE",
+        highSchool: "National Public School, Bengaluru",
+        homeCity: "Bengaluru",
+        currentCity: "Bengaluru",
+        languages: ["Hindi", "English"],
+        outsideWorkBio:
+          "Open-source AI builder, Smart India Hackathon finalist, and systems engineer.",
+        resumeFileName: "Arjun_Mehta_Demo_Resume.pdf",
+        resumeRawText: scrubLegacyDemoText(existing.profile.resumeRawText || ""),
+        activities: ["Open Source Guild", "Robotics & AI Club", "SIH Finalist", "Chess"],
+        clubsAndLeadership: ["Open Source Guild", "Robotics & AI Club"],
+        achievements: ["SIH Finalist", "Open Source Maintainer"],
+      },
+    });
+    const legacyDrafts = await prisma.emailDraft.findMany({ where: { userId: existing.id } });
+    for (const d of legacyDrafts) {
+      await prisma.emailDraft.update({
+        where: { id: d.id },
+        data: {
+          subject: scrubLegacyDemoText(d.subject),
+          bodyMarkdown: scrubLegacyDemoText(d.bodyMarkdown),
+          bodyHtml: scrubLegacyDemoText(d.bodyHtml),
+          aiConnectionText: scrubLegacyDemoText(d.aiConnectionText),
+        },
+      });
+    }
+    const refreshed = await prisma.user.findUnique({
+      where: { email: demoEmail },
+      include: { profile: { omit: SESSION_PROFILE_OMIT } },
+    });
+    if (refreshed?.profile) return refreshed;
   }
 
-  const demoResumeText = `Maheshwaram Rohith
-B.Tech Computer Science (AI & ML), Anurag University, Hyderabad (2022 - 2026)
-Hometown: Hyderabad, Telangana | Languages: Telugu, Hindi, English
+  const demoResumeText = `Arjun Mehta
+B.Tech Computer Science and Engineering, IIIT Hyderabad (2021 - 2025)
+Location: Bengaluru, Karnataka | Languages: Hindi, English
 Projects:
 - Multi-Agent QA & Testing Engine: Autonomous Playwright + LangGraph multi-agent QA pipeline with self-healing DOM selectors and RAG trace verification.
 - Edge ONNX Inference & WebRTC P2P Mesh: Browser-side quantized ONNX runtime paired with low-latency WebRTC P2P mesh signaling and Rapier2D physics simulations.
-- Indic Voice & Swecha / Viswam.AI Contributor: Built Telugu voice AI workflows using LiveKit and n8n WhatsApp automation.
-Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, LeetCode 1000+ problems solved.`;
+- Voice AI & Conversational Workflows: Shipped real-time voice AI agents using LiveKit and n8n WhatsApp automation.
+Achievements: Smart India Hackathon (SIH) Finalist, Open Source Contributor.`;
 
   const demoFacts = {
-    school: "Anurag University",
-    graduationYear: 2026,
-    degreeMajor: "B.Tech CSE (AI & ML)",
-    hometown: "Hyderabad",
-    highSchool: "Narayana Junior College, Hyderabad",
+    school: "IIIT Hyderabad",
+    graduationYear: 2025,
+    degreeMajor: "B.Tech CSE",
+    hometown: "Bengaluru",
+    highSchool: "National Public School, Bengaluru",
     nicheTech: [
       "Multi-Agent QA & Testing",
       "WebRTC & P2P Mesh",
@@ -287,7 +359,7 @@ Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, Lee
         oneLineFact: "peer-to-peer WebRTC mesh with quantized ONNX edge inference & Rapier2D",
       },
     ],
-    clubsAndLeadership: ["Swecha / Viswam.AI", "Avinya Hackathon"],
+    clubsAndLeadership: ["Open Source Guild", "Robotics & AI Club"],
     hobbiesAndActivities: ["Hackathons", "Open Source Maintainer", "Chess"],
     targetSectors: ["AI/Infra", "DevTools", "FinTech"],
   };
@@ -295,7 +367,7 @@ Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, Lee
   const canonicalKeys = matchCanonicalEntities(demoResumeText).map((e) => e.key);
   if (canonicalKeys.length === 0) {
     canonicalKeys.push(
-      ...CANONICAL_SEED.filter((c) => c.key === "univ:anurag_university").map((c) => c.key)
+      ...CANONICAL_SEED.filter((c) => c.key === "univ:iiit_hyderabad").map((c) => c.key)
     );
   }
 
@@ -305,8 +377,7 @@ Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, Lee
       " " +
       demoFacts.projects.map((p) => p.oneLineFact).join(" "),
     domain: "AI/Infra DevTools FinTech Multi-Agent QA Voice AI Edge AI",
-    personal:
-      "Anurag University Hyderabad Telangana Swecha Viswam.AI Avinya Hackathon SIH LeetCode 1000+",
+    personal: "IIIT Hyderabad Bengaluru Karnataka Open Source Guild SIH Chess",
     combined: demoResumeText,
   });
 
@@ -316,13 +387,13 @@ Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, Lee
       data: {
         email: demoEmail,
         passwordHash: hashPassword("mapped-demo-2026!"),
-        fullName: "Maheshwaram Rohith",
-        firstName: "Rohith",
+        fullName: "Arjun Mehta",
+        firstName: "Arjun",
         isDemoAccount: true,
         onboardingCompleted: true,
         safeModeEnabled: true,
-        senderEmail: "rohith@mapped.in",
-        senderSignature: "Best,\nRohith",
+        senderEmail: "demo@signaldesk.in",
+        senderSignature: "Best,\nArjun",
       },
     }));
 
@@ -331,27 +402,27 @@ Achievements: Avinya Hackathon Winner, Smart India Hackathon (SIH) Finalist, Lee
     update: {},
     create: {
       userId: user.id,
-      headline: "Full-Stack & Multi-Agent AI Builder · Anurag University '26",
-      collegeCanonical: "univ:anurag_university",
-      collegeRaw: "Anurag University, Hyderabad",
-      graduationYear: 2026,
-      degreeMajor: "B.Tech CSE (AI & ML)",
+      headline: "Full-Stack & Multi-Agent AI Builder · IIIT Hyderabad '25",
+      collegeCanonical: "univ:iiit_hyderabad",
+      collegeRaw: "IIIT Hyderabad",
+      graduationYear: 2025,
+      degreeMajor: "B.Tech CSE",
       highSchool: demoFacts.highSchool,
-      homeCity: "Hyderabad",
-      currentCity: "Hyderabad",
+      homeCity: "Bengaluru",
+      currentCity: "Bengaluru",
       nationality: "India",
-      languages: ["Telugu", "Hindi"],
+      languages: ["Hindi", "English"],
       outsideWorkBio:
-        "Swecha / Viswam.AI volunteer, Avinya Hackathon winner, and LeetCode 1000+ solver.",
-      resumeFileName: "Maheshwaram_Rohith_Resume.pdf",
+        "Open-source AI builder, Smart India Hackathon finalist, and systems engineer.",
+      resumeFileName: "Arjun_Mehta_Demo_Resume.pdf",
       resumeRawText: demoResumeText,
       extractedFactsJson: demoFacts as unknown as Prisma.InputJsonValue,
       skills: demoFacts.nicheTech,
       projectsJson: demoFacts.projects as unknown as Prisma.InputJsonValue,
-      activities: ["Swecha / Viswam.AI", "Avinya Hackathon", "SIH", "LeetCode 1000+"],
+      activities: ["Open Source Guild", "Robotics & AI Club", "SIH Finalist", "Chess"],
       clubsAndLeadership: demoFacts.clubsAndLeadership,
       hobbiesAndActivities: demoFacts.hobbiesAndActivities,
-      achievements: ["Avinya Hackathon", "SIH", "LeetCode 1000+"],
+      achievements: ["SIH Finalist", "Open Source Maintainer"],
       targetRoles: ["Founding Engineer", "Full-Stack AI Intern"],
       targetSectors: demoFacts.targetSectors,
       targetStages: ["PRE_SEED", "SEED", "SERIES_A"],

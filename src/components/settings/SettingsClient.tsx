@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Eye, FileText, Loader2, Mail, Save, ShieldCheck, Upload, Users } from "lucide-react";
+import { GooeyNav, useUiTheme, type GooeyNavItem } from "@/components/ui/GooeyNav";
+
+const SETTINGS_TAB_KEYS = ["outreach", "past-chats", "email-template"] as const;
+const SETTINGS_TAB_ITEMS: GooeyNavItem[] = [
+  { label: "Outreach & Safe-Send", icon: <ShieldCheck strokeWidth={2} /> },
+  { label: "Add past chats", icon: <Users strokeWidth={2} /> },
+  { label: "Email Template Editor", icon: <FileText strokeWidth={2} /> },
+];
 
 interface TemplateRecord {
   id: string;
@@ -209,6 +217,8 @@ export function SettingsClient({
     }
   };
 
+  const uiTheme = useUiTheme();
+
   return (
     <div className="space-y-5">
       <div>
@@ -220,31 +230,25 @@ export function SettingsClient({
         </h1>
       </div>
 
-      {/* Tabs */}
-      <div className="inline-flex rounded-[11px] border border-[#e6e9ee] bg-white p-1 dark:border-[#2a2a2a] dark:bg-[#111111]">
-        {[
-          { id: "outreach" as const, label: "Outreach & Safe-Send", icon: ShieldCheck },
-          { id: "past-chats" as const, label: "Add past chats", icon: Users },
-          { id: "email-template" as const, label: "Email Template Editor", icon: FileText },
-        ].map((t) => {
-          const Icon = t.icon;
-          const active = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
-                active
-                  ? "bg-[#0032ff] text-white"
-                  : "text-[#5f6672] hover:text-[#14171c] dark:text-[#a8a8a8] dark:hover:text-white"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span>{t.label}</span>
-            </button>
-          );
-        })}
+      {/* Tabs (GooeyNav) */}
+      <div>
+        <GooeyNav
+          items={SETTINGS_TAB_ITEMS}
+          activeIndex={Math.max(0, SETTINGS_TAB_KEYS.indexOf(tab))}
+          theme={uiTheme}
+          color="#0032ff"
+          activeTextColor="#ffffff"
+          size="sm"
+          frame={true}
+          particleCount={12}
+          spread={42}
+          animationTime={500}
+          timeVariance={200}
+          gooeyness={0.5}
+          wobble={0.4}
+          hoverEffect={true}
+          onChange={(index) => setTab(SETTINGS_TAB_KEYS[index] ?? "outreach")}
+        />
       </div>
 
       {banner && (
