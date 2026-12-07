@@ -637,7 +637,7 @@ export function PeopleDirectoryClient({
                         height: `${virtualRow.size}px`,
                         transform: `translateY(${virtualRow.start}px)`,
                       }}
-                      className={`border-b border-[#e6e9ee] transition-colors cursor-pointer hover:z-20 dark:border-[#2a2a2a] ${
+                      className={`border-b border-[#e6e9ee] transition-colors cursor-pointer hover:z-20 focus-within:z-30 dark:border-[#2a2a2a] ${
                         isSelected || isTop1
                           ? "bg-[#e9edff]/65 border-l-[3px] border-l-[#0032ff] dark:bg-[#172452]/55"
                           : "hover:bg-[#f3f5f8] dark:hover:bg-[#1b1f2a]/65"

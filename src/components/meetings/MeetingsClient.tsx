@@ -280,7 +280,7 @@ export function MeetingsClient({
         <div className="lg:col-span-7 rounded-[14px] border border-[#e6e9ee] bg-white p-5 dark:border-[#2a2a2a] dark:bg-[#111111]">
           {!selected ? (
             <div className="py-20 text-center text-[14px] text-[#5f6672] dark:text-[#a8a8a8]">
-              Select a meeting to view details, download `.ics`, edit notes, and send Thank-You follow-up.
+              Select a meeting to view details, download .ics, edit notes, and send Thank-You follow-up.
             </div>
           ) : (
             <div className="space-y-5">

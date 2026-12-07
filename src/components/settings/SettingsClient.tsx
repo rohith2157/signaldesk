@@ -260,10 +260,12 @@ export function SettingsClient({
             <div className="flex items-center justify-between rounded-[12px] border border-[#e6e9ee] bg-[#f3f5f8] p-4 dark:border-[#2a2a2a] dark:bg-[#1b1f2a]">
               <div>
                 <div className="text-[14px] font-semibold text-[#14171c] dark:text-white">
-                  Mailpit Safe-Send Mode
+                  {cloudSandboxMode ? "Cloud Safe-Send Sandbox Mode" : "Mailpit Safe-Send Mode"}
                 </div>
                 <p className="text-[12.5px] text-[#5f6672] dark:text-[#a8a8a8]">
-                  Routes all outgoing emails to 127.0.0.1:1025 so zero external founders are emailed accidentally.
+                  {cloudSandboxMode
+                    ? "Routes all outgoing emails into your persistent Cloud Safe-Send Sandbox so zero external founders are emailed accidentally."
+                    : "Routes all outgoing emails to 127.0.0.1:1025 so zero external founders are emailed accidentally."}
                 </p>
               </div>
               <input
