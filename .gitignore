@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env
+.pgdata/
+.cache/
+tools/
+tsconfig.tsbuildinfo
+dist/
+out/
+*.log
+*.pdf

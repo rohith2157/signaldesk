@@ -1,0 +1,540 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm, unaccent, citext]
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum EntityCategory {
+  UNIVERSITY
+  HIGH_SCHOOL
+  HOMETOWN
+  CITY
+  COMPANY
+  NICHE_TECH
+  COHORT
+  SPORT
+  LANGUAGE
+  HOBBY
+  CLUB
+  SECTOR
+  NATIONALITY
+}
+
+enum StartupStage {
+  PRE_SEED
+  SEED
+  SERIES_A
+  SERIES_B_PLUS
+  GROWTH
+  BOOTSTRAPPED
+}
+
+enum EmailVerificationStatus {
+  UNKNOWN
+  GITHUB_COMMIT_VERIFIED
+  SMTP_VERIFIED
+  MX_VERIFIED_PATTERN
+  VALID
+  CATCH_ALL
+  INVALID
+  INVALID_DOMAIN
+  DISPOSABLE
+  ROLE_ACCOUNT
+  GREYLISTED_RETRY
+  MX_VALID_SMTP_BLOCKED
+}
+
+enum PipelineStage {
+  DISCOVERED
+  READY_TO_PITCH
+  DRAFTED
+  TEST_SENT
+  SCHEDULED
+  SENT
+  FOLLOWUP_D7
+  FOLLOWUP_D14
+  FOLLOWUP_D21
+  REPLIED
+  MEETING_BOOKED
+  COMPLETED
+  OPTED_OUT
+  ARCHIVED
+  BOUNCED
+}
+
+enum DraftStatus {
+  QUEUED_FOR_AI
+  GENERATING
+  READY_FOR_REVIEW
+  PENDING_REVIEW
+  APPROVED
+  REJECTED_HALLUCINATION
+  OUTBOX_SCHEDULED
+  SCHEDULED
+  TEST_SENT
+  DISPATCHED
+  SENT
+  BOUNCED
+  CANCELLED
+  FAILED
+}
+
+enum TemplateCategory {
+  INITIAL_COLD_OUTREACH
+  WARM_ALUMNI_OVERLAP
+  TECHNICAL_TEARDOWN
+  FOLLOWUP_DAY_7
+  FOLLOWUP_DAY_14
+  FOLLOWUP_DAY_21
+  MEETING_THANK_YOU
+}
+
+enum OutreachEventType {
+  PROFILE_PARSED
+  MATCH_COMPUTED
+  EMAIL_VERIFIED
+  DRAFT_QUEUED
+  DRAFT_GENERATED
+  GROUNDING_AUDIT_FAILED
+  TEST_MAILPIT_SENT
+  OUTBOX_SCHEDULED
+  DISPATCHED
+  LIVE_SMTP_QUEUED
+  LIVE_SMTP_SENT
+  SMTP_BOUNCED
+  FOLLOWUP_SCHEDULED
+  FOLLOWUP_EXECUTED
+  REPLY_DETECTED
+  MEETING_LOGGED
+  STAGE_CHANGED
+}
+
+// ============================================================================
+// CANONICAL ENTITIES (Shared Normalization + IDF Corpus Frequency)
+// ============================================================================
+
+model CanonicalEntity {
+  id                String         @id @default(cuid())
+  key               String         @unique // e.g., "univ:anurag_university", "tech:multi_agent_qa"
+  category          EntityCategory
+  canonicalName     String         // e.g., "Anurag University", "Multi-Agent QA & Testing"
+  aliases           String[]       @default([])
+  documentFrequency Int            @default(1)
+  weight            Float          @default(2.0)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@unique([category, canonicalName])
+  @@index([category])
+  @@map("canonical_entities")
+}
+
+// ============================================================================
+// CORE MODELS
+// ============================================================================
+
+model User {
+  id                  String   @id @default(cuid())
+  email               String   @unique @db.Citext
+  passwordHash        String?
+  fullName            String
+  firstName           String
+  isDemoAccount       Boolean  @default(false)
+  onboardingCompleted Boolean  @default(false)
+
+  // Outreach & Safe-Send Settings
+  senderEmail         String?
+  senderSignature     String?  @db.Text
+  safeModeEnabled     Boolean  @default(true)
+  dailySendCap        Int      @default(15)
+  cadencePreset       String   @default("STANDARD_D7_D14_D21")
+  bounceCircuitPaused Boolean  @default(false)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  profile             UserProfile?
+  matches             MatchResult[]
+  drafts              EmailDraft[]
+  templates           EmailTemplate[]
+  events              OutreachEvent[]
+  meetings            Meeting[]
+  pastChatEntries     PastChatEntry[]
+  usageLedger         UsageLedger[]
+}
+
+model UserProfile {
+  id                   String         @id @default(cuid())
+  userId               String         @unique
+  user                 User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  headline             String?
+  collegeCanonical     String?
+  collegeRaw           String?
+  graduationYear       Int?
+  degreeMajor          String?
+  highSchool           String?
+  homeCity             String?
+  currentCity          String?
+  nationality          String?
+  languages            String[]       @default([])
+  outsideWorkBio       String?        @db.Text
+
+  // Resume Ingestion & Grounded Facts
+  resumeFileName       String?
+  resumeFileHash       String?
+  resumeRawText        String         @db.Text @default("")
+  extractedFactsJson   Json           @default("{}")
+  skills               String[]       @default([])
+  pastCompanies        String[]       @default([])
+  projectsJson         Json           @default("[]")
+  activities           String[]       @default([])
+  clubsAndLeadership   String[]       @default([])
+  hobbiesAndActivities String[]       @default([])
+  achievements         String[]       @default([])
+  targetRoles          String[]       @default([])
+  targetSectors        String[]       @default([])
+  targetStages         StartupStage[] @default([])
+  targetCities         String[]       @default([])
+  canonicalEntities    String[]       @default([])
+
+  // Local 384-d Dense Vectors (Xenova/bge-small-en-v1.5)
+  vecCombined          Float[]        @default([])
+  vecTechnical         Float[]        @default([])
+  vecDomain            Float[]        @default([])
+  vecPersonal          Float[]        @default([])
+  embeddingModel       String         @default("Xenova/bge-small-en-v1.5")
+
+  // PersonalLLM Few-Shot Voice Adaptation
+  styleExemplars       Json           @default("[]")
+
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([collegeCanonical])
+  @@index([currentCity])
+}
+
+model Startup {
+  id                String       @id @default(cuid())
+  name              String
+  slug              String       @unique
+  domain            String       @unique @db.Citext
+  websiteUrl        String
+  tagline           String
+  description       String       @db.Text
+  sector            String
+  subSector         String?
+  stage             StartupStage @default(SEED)
+  city              String
+  headcountRange    String?
+  foundedYear       Int?
+
+  // Cohort & Signal Provenance
+  acceleratorBatch  String?
+  fundingSummary    String?
+  isHiringSignal    Boolean      @default(true)
+  hiringSignals     String[]     @default([])
+  techStack         String[]     @default([])
+  canonicalEntities String[]     @default([])
+
+  // Multi-Platform Provenance & Signal Freshness
+  sourceName        String
+  sourceBadges      String[]     @default([])
+  sourceUrlsJson    Json         @default("[]")
+  sourceUrl         String
+  dippNumber        String?      @unique
+  ycSlug            String?      @unique
+  githubOrg         String?
+  hnThreadId        String?
+  lastSignalAt      DateTime?
+  verifiedAt        DateTime     @default(now())
+
+  // Domain-Level MX / Catch-All Cache & 14-Day Co-Founder Cooldown
+  mxHost            String?
+  isCatchAllDomain  Boolean?
+  mxCheckedAt       DateTime?
+  lastContactedAt   DateTime?
+  cooldownUntil     DateTime?
+
+  // Local 384-d Dense Vector
+  vecCombined       Float[]      @default([])
+
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  founders          Founder[]
+  matches           MatchResult[]
+
+  @@index([sector, stage])
+  @@index([city])
+  @@index([acceleratorBatch])
+}
+
+model Founder {
+  id                 String                  @id @default(cuid())
+  startupId          String
+  startup            Startup                 @relation(fields: [startupId], references: [id], onDelete: Cascade)
+
+  fullName           String
+  firstName          String
+  lastName           String
+  roleTitle          String
+  seniorityTier      Int                     @default(1) // 1=Founder/CTO/Founding Eng, 2=VP/Head, 3=Growth C-Suite
+  archetype          String?
+  isExecutiveHidden  Boolean                 @default(false)
+  isOptedOut         Boolean                 @default(false)
+
+  // Normalized Entity Tags
+  educationTags      String[]                @default([])
+  pastCompanyTags    String[]                @default([])
+  domainTags         String[]                @default([])
+  canonicalEntities  String[]                @default([])
+  languages          String[]                @default([])
+  nationality        String?
+  homeCity           String?
+  highSchool         String?
+  city               String?
+  bioSummary         String                  @db.Text
+  experienceJson     Json                    @default("[]")
+  educationJson      Json                    @default("[]")
+  publicHookFacts    Json                    @default("[]")
+
+  // Public Social Handles
+  linkedinUrl        String?
+  githubHandle       String?
+  xHandle            String?
+
+  // Email Finding & Free MX/SMTP Verification State
+  email              String?                 @db.Citext
+  altEmails          String[]                @default([])
+  emailPatternUsed   String?
+  emailStatus        EmailVerificationStatus @default(UNKNOWN)
+  emailConfidence    Int                     @default(0)
+  mxHost             String?
+  isCatchAll         Boolean?
+  smtpCheckDetail    String?
+  emailVerifiedAt    DateTime?
+
+  // Local 384-d Dense Vectors (Combined + 3-Facet)
+  vecCombined        Float[]                 @default([])
+  vecTechnical       Float[]                 @default([])
+  vecDomain          Float[]                 @default([])
+  vecPersonal        Float[]                 @default([])
+
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  matches            MatchResult[]
+  drafts             EmailDraft[]
+  events             OutreachEvent[]
+  meetings           Meeting[]
+
+  @@unique([startupId, fullName])
+  @@index([email])
+  @@index([emailStatus, emailConfidence])
+  @@index([archetype])
+  @@index([isExecutiveHidden])
+  @@index([seniorityTier])
+}
+
+model MatchResult {
+  id                   String        @id @default(cuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founderId            String
+  founder              Founder       @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  startupId            String
+  startup              Startup       @relation(fields: [startupId], references: [id], onDelete: Cascade)
+
+  // Hybrid Ranking Sub-Scores
+  rank                 Int           @default(0)
+  totalScore           Float
+  rrfScore             Float         @default(0.0)
+  semanticScore        Float
+  bm25Score            Float         @default(0.0)
+  rarityOverlapScore   Float
+  hiringIntentScore    Float
+  stagePropensityScore Float         @default(0.5)
+
+  // Strict Evidence & Deduplication
+  matchedSignalsJson   Json          @default("[]")
+  primaryTie           String?
+  tieCount             Int           @default(0)
+  explanationSummary   String        @db.Text
+  isPastChat           Boolean       @default(false)
+
+  // CRM Kanban & Automated Day 7 / 14 / 21 Cadence
+  pipelineStage        PipelineStage @default(DISCOVERED)
+  followUpStep         Int           @default(0)
+  nextFollowUpAt       DateTime?
+  lastContactedAt      DateTime?
+  repliedAt            DateTime?
+  meetingBookedAt      DateTime?
+  notes                String?       @db.Text
+
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  drafts               EmailDraft[]
+  meetings             Meeting[]
+
+  @@unique([userId, founderId])
+  @@index([userId, totalScore(sort: Desc)])
+  @@index([userId, pipelineStage])
+  @@index([nextFollowUpAt])
+}
+
+model EmailTemplate {
+  id         String           @id @default(cuid())
+  userId     String?
+  user       User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug       String           @unique
+  name       String
+  category   TemplateCategory
+  subjectTpl String
+  bodyTpl    String           @db.Text
+  isDefault  Boolean          @default(false)
+
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  drafts     EmailDraft[]
+}
+
+model EmailDraft {
+  id                  String         @id @default(cuid())
+  userId              String
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchId             String
+  match               MatchResult    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  founderId           String
+  founder             Founder        @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  templateId          String?
+  template            EmailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  followUpStep        Int            @default(0)
+  subject             String
+  aiConnectionText    String         @db.Text @default("")
+  bodyMarkdown        String         @db.Text @default("")
+  bodyHtml            String         @db.Text @default("")
+  isManuallyEdited    Boolean        @default(false)
+  attachResume        Boolean        @default(true)
+
+  // Anti-Hallucination & Anti-Slop Metadata
+  modelUsed           String         @default("pending")
+  generationMode      String         @default("PENDING")
+  groundingReportJson Json           @default("{}")
+  hallucinationPassed Boolean        @default(false)
+  usedFallback        Boolean        @default(false)
+  slopScore           Float          @default(0.0)
+  wordCount           Int            @default(0)
+
+  // Delivery & Safe-Send State
+  status              DraftStatus    @default(QUEUED_FOR_AI)
+  isTestSend          Boolean        @default(true)
+  unsubscribeToken    String?        @unique
+  scheduledSendAt     DateTime?
+  sentAt              DateTime?
+  smtpMessageId       String?
+  threadMessageId     String?
+  errorMessage        String?
+
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  events              OutreachEvent[]
+
+  @@index([userId, status])
+  @@index([matchId, followUpStep])
+  @@index([scheduledSendAt])
+}
+
+model OutreachEvent {
+  id             String            @id @default(cuid())
+  userId         String
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founderId      String?
+  founder        Founder?          @relation(fields: [founderId], references: [id], onDelete: SetNull)
+  draftId        String?
+  draft          EmailDraft?       @relation(fields: [draftId], references: [id], onDelete: SetNull)
+
+  eventType      OutreachEventType
+  channel        String            @default("mailpit")
+  idempotencyKey String?           @unique
+  payloadJson    Json              @default("{}")
+  scheduledFor   DateTime?
+  executedAt     DateTime?
+  errorMessage   String?
+
+  createdAt      DateTime          @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([founderId, eventType])
+  @@index([scheduledFor, executedAt])
+}
+
+model PastChatEntry {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rawName          String
+  rawFirm          String?
+  linkedinUrl      String?
+  matchedFounderId String?
+  resolvedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([userId, rawName])
+}
+
+model Meeting {
+  id               String      @id @default(cuid())
+  userId           String
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchId          String
+  match            MatchResult @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  founderId        String
+  founder          Founder     @relation(fields: [founderId], references: [id], onDelete: Cascade)
+
+  title            String
+  scheduledAt      DateTime
+  meetingLink      String?
+  notes            String?     @db.Text
+  thankYouDraftId  String?
+  status           String      @default("BOOKED")
+  isArchivedFromUi Boolean     @default(false)
+
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([userId, scheduledAt])
+}
+
+model UsageLedger {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actionType String
+  draftId    String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model SuppressedEmail {
+  id           String   @id @default(cuid())
+  email        String   @unique @db.Citext
+  reason       String
+  sourceUserId String?
+  createdAt    DateTime @default(now())
+}
