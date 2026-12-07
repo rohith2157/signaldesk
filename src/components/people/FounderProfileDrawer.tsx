@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Briefcase,
   CheckCircle2,
@@ -103,6 +103,20 @@ export function FounderProfileDrawer({
 }) {
   const [verifying, setVerifying] = useState(false);
   const [trace, setTrace] = useState<TraceStep[] | null>(null);
+
+  useEffect(() => {
+    setTrace(null);
+    setVerifying(false);
+  }, [row?.founder.id]);
+
+  useEffect(() => {
+    if (!row) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [row, onClose]);
 
   if (!row) return null;
 

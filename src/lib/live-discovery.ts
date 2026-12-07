@@ -100,13 +100,13 @@ export async function discoverLiveStartupsForCandidate(
   )}&sort=updated&per_page=5`;
 
   const [hnRes, ghRes] = await Promise.allSettled([
-    fetch(hnUrl, { signal: AbortSignal.timeout(2200) }),
+    fetch(hnUrl, { signal: AbortSignal.timeout(1500) }),
     fetch(ghUrl, {
       headers: {
         Accept: "application/vnd.github+json",
         "User-Agent": "signaldesk-discovery/1.0",
       },
-      signal: AbortSignal.timeout(2200),
+      signal: AbortSignal.timeout(1500),
     }),
   ]);
 
@@ -188,10 +188,19 @@ export async function discoverLiveStartupsForCandidate(
 
   let addedCount = 0;
   const discoveredNames: string[] = [];
+  const topCandidates = Array.from(deduped.values()).slice(0, 4);
+  if (topCandidates.length === 0) {
+    return { addedCount: 0, sourcesQueried, discoveredNames: [] };
+  }
 
-  for (const c of Array.from(deduped.values()).slice(0, 4)) {
-    const existing = await prisma.startup.findUnique({ where: { domain: c.domain } });
-    if (existing) continue;
+  const existingStartups = await prisma.startup.findMany({
+    where: { domain: { in: topCandidates.map((c) => c.domain) } },
+    select: { domain: true },
+  });
+  const existingDomains = new Set(existingStartups.map((s) => s.domain.toLowerCase()));
+
+  for (const c of topCandidates) {
+    if (existingDomains.has(c.domain.toLowerCase())) continue;
 
     const corpus = `${c.name} ${c.tagline} ${c.description} ${c.city} ${c.sector} ${c.techHints.join(" ")}`;
     const matchedEntities = Array.from(new Set(matchCanonicalEntities(corpus).map((e) => e.key)));

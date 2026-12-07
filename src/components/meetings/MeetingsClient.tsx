@@ -46,12 +46,13 @@ export function MeetingsClient({
   const [selectedId, setSelectedId] = useState<string | null>(initialMeetings[0]?.id ?? null);
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Modal fields
+  // Modal fields (local browser timezone for datetime-local input, avoiding UTC shift bug)
   const [matchId, setMatchId] = useState(eligibleMatches[0]?.id || "");
   const [scheduledAt, setScheduledAt] = useState(() => {
     const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
     d.setHours(16, 0, 0, 0);
-    return d.toISOString().slice(0, 16);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   });
   const [meetingLink, setMeetingLink] = useState("https://meet.google.com/signaldesk-intro");
   const [creating, setCreating] = useState(false);
@@ -77,12 +78,14 @@ export function MeetingsClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ matchId, scheduledAt, meetingLink }),
       });
-      const data = (await res.json()) as { ok?: boolean; meeting?: MeetingItem };
-      if (data.ok && data.meeting) {
+      const data = (await res.json()) as { ok?: boolean; meeting?: MeetingItem; error?: string };
+      if (res.ok && data.ok && data.meeting) {
         setMeetings((prev) => [...prev, data.meeting!]);
         selectMeeting(data.meeting);
         setModalOpen(false);
         setToast("Booked 15-minute intro call & auto-generated Thank-You draft.");
+      } else {
+        setToast(data.error || "Could not schedule meeting — check time & link.");
       }
     } finally {
       setCreating(false);

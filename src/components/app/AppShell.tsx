@@ -43,13 +43,19 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [mailpitOnline, setMailpitOnline] = useState<boolean | null>(null);
+  const [sandboxReady, setSandboxReady] = useState<boolean | null>(null);
+  const [sandboxLabel, setSandboxLabel] = useState<"Mailpit" | "Cloud">("Cloud");
 
   useEffect(() => {
     fetch("/api/health")
       .then((r) => r.json())
-      .then((d: { mailpit?: { ok?: boolean } }) => setMailpitOnline(Boolean(d.mailpit?.ok)))
-      .catch(() => setMailpitOnline(false));
+      .then((d: { mailpit?: { ok?: boolean; cloudSandbox?: boolean }; cloudSandbox?: boolean }) => {
+        const hasLocalMp = Boolean(d.mailpit?.ok);
+        const hasCloud = Boolean(d.cloudSandbox || d.mailpit?.cloudSandbox);
+        setSandboxLabel(hasLocalMp ? "Mailpit" : "Cloud");
+        setSandboxReady(hasLocalMp || hasCloud);
+      })
+      .catch(() => setSandboxReady(true));
   }, []);
 
   const handleLogout = async () => {
@@ -96,21 +102,33 @@ export function AppShell({
               <span>Instant Mode</span>
             </span>
 
-            <a
-              href="http://127.0.0.1:8025"
-              target="_blank"
-              rel="noreferrer"
-              title="Open Mailpit Safe-Send Web UI (:8025)"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#e6e9ee] bg-[#f3f5f8] px-2.5 py-1 text-[11.5px] font-medium text-[#5f6672] hover:border-[#0032ff]/40 dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#a8a8a8]"
-            >
-              <ShieldCheck className={`h-3.5 w-3.5 ${user.safeModeEnabled ? "text-[#059669]" : "text-[#a8720d]"}`} />
-              <span>{user.safeModeEnabled ? "Safe-Send: Mailpit" : "Live SMTP"}</span>
-              {mailpitOnline !== null && (
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${mailpitOnline ? "bg-[#059669]" : "bg-[#b34752]"}`}
-                />
-              )}
-            </a>
+            {sandboxLabel === "Mailpit" ? (
+              <a
+                href="http://127.0.0.1:8025"
+                target="_blank"
+                rel="noreferrer"
+                title="Open Mailpit Safe-Send Web UI (:8025)"
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#e6e9ee] bg-[#f3f5f8] px-2.5 py-1 text-[11.5px] font-medium text-[#5f6672] hover:border-[#0032ff]/40 dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#a8a8a8]"
+              >
+                <ShieldCheck className={`h-3.5 w-3.5 ${user.safeModeEnabled ? "text-[#059669]" : "text-[#a8720d]"}`} />
+                <span>{user.safeModeEnabled ? "Safe-Send: Mailpit" : "Live SMTP"}</span>
+                {sandboxReady !== null && (
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${sandboxReady ? "bg-[#059669]" : "bg-[#b34752]"}`}
+                  />
+                )}
+              </a>
+            ) : (
+              <Link
+                href="/app/inbox"
+                title="Cloud Safe-Send Sandbox active inside Inbox"
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#e6e9ee] bg-[#f3f5f8] px-2.5 py-1 text-[11.5px] font-medium text-[#5f6672] hover:border-[#0032ff]/40 dark:border-[#2a2a2a] dark:bg-[#1b1f2a] dark:text-[#a8a8a8]"
+              >
+                <ShieldCheck className={`h-3.5 w-3.5 ${user.safeModeEnabled ? "text-[#059669]" : "text-[#a8720d]"}`} />
+                <span>{user.safeModeEnabled ? "Safe-Send: Cloud" : "Live SMTP"}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+              </Link>
+            )}
 
             <div className="hidden sm:flex items-center gap-2 rounded-[8px] border border-[#e6e9ee] bg-[#f3f5f8] px-2.5 py-1 text-[12px] dark:border-[#2a2a2a] dark:bg-[#1b1f2a]">
               <span className="font-semibold text-[#14171c] dark:text-white max-w-[140px] truncate">

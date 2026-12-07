@@ -9,7 +9,7 @@ export const SESSION_COOKIE_NAME = "mapped_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 export type SessionUserWithProfile = User & {
-  profile: UserProfile | null;
+  profile: Omit<UserProfile, "vecCombined" | "vecTechnical" | "vecDomain" | "vecPersonal"> | null;
 };
 
 interface SessionTokenPayload {
@@ -200,9 +200,17 @@ function parseCookieHeader(cookieHeader: string | null, name: string): string | 
   return null;
 }
 
+const SESSION_PROFILE_OMIT = {
+  vecCombined: true,
+  vecTechnical: true,
+  vecDomain: true,
+  vecPersonal: true,
+} as const;
+
 /**
  * Reads the signed HTTP-only cookie (from an explicit Request or Next.js `cookies()`)
- * and returns the hydrated `User` + `UserProfile`, or `null` if unauthenticated.
+ * and returns the hydrated `User` + light `UserProfile` (without large 1,536-float
+ * embedding vectors), or `null` if unauthenticated.
  */
 export async function getSessionUser(req?: Request): Promise<SessionUserWithProfile | null> {
   let token: string | null = null;
@@ -223,7 +231,11 @@ export async function getSessionUser(req?: Request): Promise<SessionUserWithProf
 
   return prisma.user.findUnique({
     where: { id: verified.userId },
-    include: { profile: true },
+    include: {
+      profile: {
+        omit: SESSION_PROFILE_OMIT,
+      },
+    },
   });
 }
 
@@ -235,7 +247,7 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
   const demoEmail = "demo@mapped.in";
   const existing = await prisma.user.findUnique({
     where: { email: demoEmail },
-    include: { profile: true },
+    include: { profile: { omit: SESSION_PROFILE_OMIT } },
   });
 
   if (existing?.profile) {

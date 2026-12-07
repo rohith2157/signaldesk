@@ -58,6 +58,7 @@ export function SettingsClient({
   const [dailySendCap, setDailySendCap] = useState(userConfig.dailySendCap);
   const [cadencePreset, setCadencePreset] = useState(userConfig.cadencePreset);
   const [mailpitOnline, setMailpitOnline] = useState<boolean | null>(null);
+  const [cloudSandboxMode, setCloudSandboxMode] = useState(false);
   const [savingOutreach, setSavingOutreach] = useState(false);
 
   // Past chats state
@@ -91,7 +92,10 @@ export function SettingsClient({
   useEffect(() => {
     fetch("/api/mailpit")
       .then((r) => r.json())
-      .then((d: { online?: boolean }) => setMailpitOnline(Boolean(d.online)))
+      .then((d: { online?: boolean; cloudSandbox?: boolean }) => {
+        setMailpitOnline(Boolean(d.online));
+        setCloudSandboxMode(Boolean(d.cloudSandbox));
+      })
       .catch(() => setMailpitOnline(false));
   }, []);
 
@@ -111,6 +115,9 @@ export function SettingsClient({
       });
       if (res.ok) {
         setBanner("Outreach & Safe-Send settings saved.");
+      } else {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        setBanner(err.error || "Could not save outreach settings.");
       }
     } finally {
       setSavingOutreach(false);
@@ -322,7 +329,7 @@ export function SettingsClient({
           <div className="lg:col-span-5 rounded-[14px] border border-[#e6e9ee] bg-white p-6 space-y-3 dark:border-[#2a2a2a] dark:bg-[#111111]">
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-semibold text-[#14171c] dark:text-white">
-                Mailpit Web UI Status
+                Safe-Send Sandbox Status
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
@@ -331,20 +338,28 @@ export function SettingsClient({
                     : "bg-[#fbecef] text-[#b34752]"
                 }`}
               >
-                {mailpitOnline ? "Online (:8025)" : "Checking..."}
+                {mailpitOnline === null
+                  ? "Checking..."
+                  : cloudSandboxMode
+                    ? "Online (Cloud Safe-Send)"
+                    : mailpitOnline
+                      ? "Online (Mailpit :8025)"
+                      : "Offline"}
               </span>
             </div>
             <p className="text-[13px] text-[#5f6672] dark:text-[#a8a8a8]">
               Send window enforces randomized jitter inside <strong>09:30–17:30 IST (Mon–Sat)</strong> with RFC 8058 one-click unsubscribe headers.
             </p>
             <a
-              href="http://127.0.0.1:8025"
-              target="_blank"
-              rel="noreferrer"
+              href={cloudSandboxMode ? "/app/inbox" : "http://127.0.0.1:8025"}
+              target={cloudSandboxMode ? undefined : "_blank"}
+              rel={cloudSandboxMode ? undefined : "noreferrer"}
               className="inline-flex items-center gap-2 rounded-[9px] border border-[#e6e9ee] px-4 py-2 text-[13px] font-semibold text-[#0032ff] hover:border-[#0032ff] dark:border-[#2a2a2a] dark:text-[#9db1ff]"
             >
               <Mail className="h-4 w-4" />
-              <span>Open Mailpit Web Inbox (127.0.0.1:8025)</span>
+              <span>
+                {cloudSandboxMode ? "Open Live Safe-Send Inbox" : "Open Mailpit Web Inbox (127.0.0.1:8025)"}
+              </span>
             </a>
           </div>
         </div>

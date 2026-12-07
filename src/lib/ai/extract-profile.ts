@@ -100,6 +100,8 @@ export async function parseResumePdfBuffer(
   try {
     const result = await extractText(proxy, { mergePages: true });
     const text = (typeof result.text === "string" ? result.text : (result.text as string[]).join("\n"))
+      .replace(/\u0000/g, "")
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
       .replace(/\r\n/g, "\n")
       .trim();
 
@@ -127,6 +129,7 @@ const INDIAN_PHONE_RE =
 export function scrubPiiForLlm(text: string): string {
   if (!text) return "";
   return text
+    .replace(/\u0000/g, "")
     .replace(INDIAN_PAN_RE, "[REDACTED_PAN]")
     .replace(INDIAN_AADHAAR_RE, "[REDACTED_AADHAAR]")
     .replace(INDIAN_PHONE_INTL_RE, "[REDACTED_PHONE]")

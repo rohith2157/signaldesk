@@ -233,6 +233,7 @@ export function KanbanBoardClient({ initialItems }: { initialItems: PipelineCard
       const fresh = await fetch("/api/pipeline");
       const data = (await fresh.json()) as { items?: PipelineCardItem[] };
       if (data.items) setItems(data.items);
+      setBanner("Could not update stage — reverted to saved pipeline state.");
     } else {
       setBanner(`Updated stage to ${nextStage} and logged OutreachEvent.`);
     }
@@ -266,7 +267,7 @@ export function KanbanBoardClient({ initialItems }: { initialItems: PipelineCard
         const pData = (await fresh.json()) as { items?: PipelineCardItem[] };
         if (pData.items) setItems(pData.items);
         setBanner(
-          `Time-travel (+7 days) executed: ${data.simulation.processedCount} due follow-ups processed, ${data.simulation.dispatchedCount} threaded emails sent to Mailpit.`
+          `Time-travel (+7 days) executed: ${data.simulation.processedCount} due follow-ups processed, ${data.simulation.dispatchedCount} threaded emails sent via Safe-Send.`
         );
       }
     } finally {

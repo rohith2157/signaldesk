@@ -23,6 +23,8 @@ export async function GET(req: Request) {
   const ollamaBase = (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/$/, "");
   const configuredModel = process.env.OLLAMA_MODEL || "qwen2.5:3b-instruct";
 
+  const isCloudEnv = process.env.VERCEL === "1";
+
   const [dbRes, mailpitRes, ollamaRes] = await Promise.all([
     (async () => {
       try {
@@ -38,9 +40,10 @@ export async function GET(req: Request) {
       }
     })(),
     (async () => {
+      if (isCloudEnv) return { ok: false, count: 0 };
       try {
         const res = await fetch("http://127.0.0.1:8025/api/v1/messages?limit=1", {
-          signal: AbortSignal.timeout(600),
+          signal: AbortSignal.timeout(500),
           cache: "no-store",
         });
         if (!res.ok) return { ok: false, count: 0 };
@@ -51,9 +54,12 @@ export async function GET(req: Request) {
       }
     })(),
     (async () => {
+      if (isCloudEnv || process.env.OLLAMA_DISABLED === "true") {
+        return { ok: false, models: [] as string[] };
+      }
       try {
         const res = await fetch(`${ollamaBase}/api/tags`, {
-          signal: AbortSignal.timeout(600),
+          signal: AbortSignal.timeout(500),
           cache: "no-store",
         });
         if (!res.ok) return { ok: false, models: [] as string[] };
@@ -69,11 +75,13 @@ export async function GET(req: Request) {
   const payload = {
     ok: dbRes.ok,
     brand: "SignalDesk",
+    cloudSandbox: isCloudEnv || !mailpitRes.ok,
     latencyMs: Date.now() - startedAt,
     postgres: { ok: dbRes.ok, counts: dbRes.counts },
     mailpit: {
       ok: mailpitRes.ok,
-      webUrl: "http://127.0.0.1:8025",
+      cloudSandbox: isCloudEnv || !mailpitRes.ok,
+      webUrl: isCloudEnv ? "/app/inbox" : "http://127.0.0.1:8025",
       smtpHost: process.env.SMTP_HOST || "127.0.0.1",
       smtpPort: Number(process.env.SMTP_PORT || "1025"),
       safeModeEnabled: process.env.SAFE_SEND_MODE !== "false",

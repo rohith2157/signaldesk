@@ -72,6 +72,8 @@ function sanitizeEmailHtml(html: string): string {
   return html
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
     .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+    .replace(/<iframe\b[\s\S]*?<\/iframe>/gi, "")
+    .replace(/<object\b[\s\S]*?<\/object>/gi, "")
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 }
 
@@ -91,6 +93,7 @@ export function LiveMailboxPane({
   folder,
   messages,
   online,
+  cloudSandbox = false,
   loading,
   userEmail,
   onRefresh,
@@ -99,6 +102,7 @@ export function LiveMailboxPane({
   folder: "LIVE" | "REPLIES" | "SENT";
   messages: LiveMailItem[];
   online: boolean;
+  cloudSandbox?: boolean;
   loading: boolean;
   userEmail: string;
   onRefresh: () => Promise<void>;
@@ -612,15 +616,17 @@ export function LiveMailboxPane({
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Delete</span>
                 </button>
-                <a
-                  href={`http://127.0.0.1:8025`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-[8px] border border-[#e6e9ee] px-2.5 py-1.5 text-[12px] font-medium text-[#5f6672] hover:border-[#0032ff] dark:border-[#2a2a2a] dark:text-[#a8a8a8]"
-                >
-                  <span>Raw :8025</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                {!cloudSandbox && (
+                  <a
+                    href="http://127.0.0.1:8025"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-[8px] border border-[#e6e9ee] px-2.5 py-1.5 text-[12px] font-medium text-[#5f6672] hover:border-[#0032ff] dark:border-[#2a2a2a] dark:text-[#a8a8a8]"
+                  >
+                    <span>Raw :8025</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             </div>
 

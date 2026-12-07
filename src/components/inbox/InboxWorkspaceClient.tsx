@@ -121,6 +121,7 @@ export function InboxWorkspaceClient({
   // Real-time Mailpit live sync state (Gmail-style mailbox inside UI)
   const [liveMessages, setLiveMessages] = useState<LiveMailItem[]>([]);
   const [mailpitOnline, setMailpitOnline] = useState(true);
+  const [cloudSandbox, setCloudSandbox] = useState(false);
   const [mailpitLoading, setMailpitLoading] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [liveSyncEnabled, setLiveSyncEnabled] = useState(true);
@@ -192,10 +193,12 @@ export function InboxWorkspaceClient({
       const data = (await res.json()) as {
         ok?: boolean;
         online?: boolean;
+        cloudSandbox?: boolean;
         unread?: number;
         messages?: LiveMailItem[];
       };
       setMailpitOnline(Boolean(data.online));
+      setCloudSandbox(Boolean(data.cloudSandbox));
       if (Array.isArray(data.messages)) {
         setLiveMessages(data.messages);
         setUnreadCount(data.unread ?? data.messages.filter((m) => !m.Read).length);
@@ -526,15 +529,17 @@ export function InboxWorkspaceClient({
               >
                 Inspect in Drawer
               </button>
-              <a
-                href={toast.mailpitUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-md bg-[#0032ff] px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-[#0028cc]"
-              >
-                <span>Open Mailpit :8025</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
+              {!cloudSandbox && (
+                <a
+                  href={toast.mailpitUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md bg-[#0032ff] px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-[#0028cc]"
+                >
+                  <span>Open Mailpit :8025</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -686,6 +691,7 @@ export function InboxWorkspaceClient({
           folder={tab}
           messages={liveMessages}
           online={mailpitOnline}
+          cloudSandbox={cloudSandbox}
           loading={mailpitLoading}
           userEmail={userEmail}
           onRefresh={() => refreshMailbox()}

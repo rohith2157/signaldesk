@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "Open-source, zero-paid-API startup discovery & founder outreach workspace for Indian Startups. Rarity-weighted bilateral ranking, $0.00/1k MX/SMTP verification, and grounded [ai.connection] drafting.",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("signaldesk-theme")||localStorage.getItem("mapped-theme");var d=s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("signaldesk-theme")||localStorage.getItem("mapped-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export default function RootLayout({
   children,

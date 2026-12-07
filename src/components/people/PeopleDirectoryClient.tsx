@@ -268,9 +268,9 @@ export function PeopleDirectoryClient({
       columnHelper.accessor((r) => r.founder.fullName, {
         id: "person",
         header: "Person",
-        size: 200,
+        size: 195,
         cell: ({ row }) => (
-          <div className="min-w-0">
+          <div className="min-w-0 overflow-hidden">
             <div className="font-semibold text-[13.5px] text-[#14171c] dark:text-white truncate">
               {row.original.founder.fullName}
             </div>
@@ -283,22 +283,28 @@ export function PeopleDirectoryClient({
       columnHelper.accessor((r) => r.founder.roleTitle, {
         id: "role",
         header: "Role",
-        size: 165,
-        cell: ({ getValue }) => (
-          <span className="text-[12.5px] text-[#5f6672] dark:text-[#a8a8a8] truncate">
-            {getValue() as string}
-          </span>
-        ),
+        size: 185,
+        cell: ({ getValue }) => {
+          const val = (getValue() as string) || "";
+          return (
+            <span
+              title={val}
+              className="block w-full text-[12.5px] text-[#5f6672] dark:text-[#a8a8a8] truncate"
+            >
+              {val}
+            </span>
+          );
+        },
       }) as LegacyColumnDef<PeopleMatchRow, unknown>,
       columnHelper.accessor((r) => r.startup.name, {
         id: "startup",
         header: "Startup",
-        size: 220,
+        size: 215,
         cell: ({ row }) => {
           const s = row.original.startup;
           return (
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
+            <div className="min-w-0 overflow-hidden">
+              <div className="flex items-center gap-1.5 min-w-0">
                 <span className="font-semibold text-[13px] text-[#14171c] dark:text-white truncate">
                   {s.name}
                 </span>
@@ -319,7 +325,7 @@ export function PeopleDirectoryClient({
         header: "City",
         size: 115,
         cell: ({ getValue }) => (
-          <span className="text-[12.5px] text-[#5f6672] dark:text-[#a8a8a8] truncate">
+          <span className="block w-full text-[12.5px] text-[#5f6672] dark:text-[#a8a8a8] truncate">
             {getValue() as string}
           </span>
         ),
@@ -545,6 +551,23 @@ export function PeopleDirectoryClient({
           />
           <span>Hide Senior Execs</span>
         </label>
+
+        {(search || city !== "ALL" || sector !== "ALL" || stage !== "ALL" || verifiedOnly || !hideExecs) && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setCity("ALL");
+              setSector("ALL");
+              setStage("ALL");
+              setVerifiedOnly(false);
+              setHideExecs(true);
+            }}
+            className="rounded-[8px] border border-[#0032ff]/30 bg-[#e9edff]/70 px-2.5 py-1.5 text-[12px] font-semibold text-[#0032ff] hover:bg-[#e9edff] dark:bg-[#172452] dark:text-[#9db1ff] cursor-pointer"
+          >
+            Clear Filters
+          </button>
+        )}
       </div>
 
       {/* Virtualized @tanstack/react-table + @tanstack/react-virtual Table */}
@@ -565,7 +588,8 @@ export function PeopleDirectoryClient({
                         key={header.id}
                         style={{
                           width: header.getSize(),
-                          flex: header.id === "connection" || header.id === "startup" ? "1 1 auto" : `0 0 ${header.getSize()}px`,
+                          flex: header.id === "connection" || header.id === "startup" ? "1 1 0%" : `0 0 ${header.getSize()}px`,
+                          minWidth: 0,
                         }}
                         onClick={canSort ? header.column.getToggleSortingHandler() : undefined}
                         className={`flex items-center gap-1 px-3 py-2.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#5f6672] dark:text-[#a8a8a8] ${
@@ -613,7 +637,7 @@ export function PeopleDirectoryClient({
                         height: `${virtualRow.size}px`,
                         transform: `translateY(${virtualRow.start}px)`,
                       }}
-                      className={`border-b border-[#e6e9ee] transition-colors cursor-pointer dark:border-[#2a2a2a] ${
+                      className={`border-b border-[#e6e9ee] transition-colors cursor-pointer hover:z-20 dark:border-[#2a2a2a] ${
                         isSelected || isTop1
                           ? "bg-[#e9edff]/65 border-l-[3px] border-l-[#0032ff] dark:bg-[#172452]/55"
                           : "hover:bg-[#f3f5f8] dark:hover:bg-[#1b1f2a]/65"
@@ -626,11 +650,11 @@ export function PeopleDirectoryClient({
                             width: cell.column.getSize(),
                             flex:
                               cell.column.id === "connection" || cell.column.id === "startup"
-                                ? "1 1 auto"
+                                ? "1 1 0%"
                                 : `0 0 ${cell.column.getSize()}px`,
                             minWidth: 0,
                           }}
-                          className="px-3 py-2"
+                          className={`px-3 py-2 ${cell.column.id === "rank" ? "overflow-visible" : "overflow-hidden"}`}
                         >
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </div>
