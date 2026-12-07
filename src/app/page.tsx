@@ -5,6 +5,8 @@ import { LandingNavbar } from "@/components/landing/LandingNavbar";
 import { InstitutionMarquee } from "@/components/landing/InstitutionMarquee";
 import { InteractiveShowcase } from "@/components/landing/InteractiveShowcase";
 import { IndiaReachSection } from "@/components/landing/IndiaReachSection";
+import { CardDealSection } from "@/components/landing/CardDealSection";
+import { SpinRingStatsSection } from "@/components/landing/SpinRingStatsSection";
 import { BlurHighlight } from "@/components/ui/BlurHighlight";
 
 export default function HomePage() {
@@ -92,6 +94,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <SpinRingStatsSection />
+        <CardDealSection />
         <InteractiveShowcase />
         <IndiaReachSection />
       </main>

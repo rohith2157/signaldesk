@@ -255,6 +255,17 @@ function scrubLegacyDemoText(s: string): string {
     .replace(/Veritas/gi, "DocVerify");
 }
 
+function scrubLegacyJsonValue(val: unknown): unknown {
+  if (typeof val === "string") return scrubLegacyDemoText(val);
+  if (Array.isArray(val)) return val.map(scrubLegacyJsonValue);
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val)) out[k] = scrubLegacyJsonValue(v);
+    return out;
+  }
+  return val;
+}
+
 const DEMO_FACTS = {
   school: "IIIT Hyderabad",
   graduationYear: 2025,
@@ -300,12 +311,22 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
       facts: existing.profile.extractedFactsJson,
       projects: existing.profile.projectsJson,
     });
+    const demoEvents = await prisma.outreachEvent.findMany({
+      where: { userId: existing.id },
+      select: { id: true, payloadJson: true },
+    });
+    const dirtyEvents = demoEvents.filter((ev) =>
+      /rohith|anurag|swecha|bugzero|veritas|zero-script|maheshwaram/i.test(
+        JSON.stringify(ev.payloadJson)
+      )
+    );
     const hasLegacyPersonal =
       /rohith/i.test(existing.fullName) ||
       /rohith/i.test(existing.senderEmail || "") ||
       /anurag|swecha/i.test(existing.profile.collegeRaw || "") ||
       /anurag|swecha|bugzero|veritas|zero-script|rohith/i.test(existing.profile.outsideWorkBio || "") ||
-      /anurag|swecha|bugzero|veritas|zero-script|rohith/i.test(profileJsonBlob);
+      /anurag|swecha|bugzero|veritas|zero-script|rohith/i.test(profileJsonBlob) ||
+      dirtyEvents.length > 0;
 
     if (!hasLegacyPersonal) {
       return existing;
@@ -354,6 +375,14 @@ export async function getOrCreateDemoUser(): Promise<SessionUserWithProfile> {
           bodyMarkdown: scrubLegacyDemoText(d.bodyMarkdown),
           bodyHtml: scrubLegacyDemoText(d.bodyHtml),
           aiConnectionText: scrubLegacyDemoText(d.aiConnectionText),
+        },
+      });
+    }
+    for (const ev of dirtyEvents) {
+      await prisma.outreachEvent.update({
+        where: { id: ev.id },
+        data: {
+          payloadJson: scrubLegacyJsonValue(ev.payloadJson) as Prisma.InputJsonValue,
         },
       });
     }
