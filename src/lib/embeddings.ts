@@ -77,6 +77,10 @@ export function deterministicEmbed384(text: string): number[] {
 }
 
 async function getExtractor(): Promise<ExtractorFn | null> {
+  if (process.env.VERCEL === "1" || process.env.DISABLE_LOCAL_ONNX === "true") {
+    activeBackend = "deterministic-hash-fallback";
+    return null;
+  }
   if (extractorPromise) return extractorPromise;
 
   extractorPromise = (async () => {

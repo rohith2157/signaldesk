@@ -7,6 +7,7 @@ import { getSessionUser } from "@/lib/auth";
 import { extractCandidateProfile, parseResumePdfBuffer } from "@/lib/ai/extract-profile";
 import { embedThreeFacets } from "@/lib/embeddings";
 import { computeMatchesForUser } from "@/lib/matcher";
+import { discoverLiveStartupsForCandidate } from "@/lib/live-discovery";
 
 export const runtime = "nodejs";
 
@@ -253,12 +254,29 @@ export async function POST(req: Request) {
       },
     });
 
+    let liveDiscovery: { addedCount: number; sourcesQueried: string[]; discoveredNames: string[] } = {
+      addedCount: 0,
+      sourcesQueried: [],
+      discoveredNames: [],
+    };
+    try {
+      liveDiscovery = await discoverLiveStartupsForCandidate(prisma, {
+        city: facts.hometown,
+        nicheTech: facts.nicheTech,
+        skills: facts.skills,
+        targetSectors: facts.targetSectors,
+      });
+    } catch {
+      // Never block resume onboarding if external APIs are unavailable
+    }
+
     const matchSummary = await computeMatchesForUser(user.id);
 
     return NextResponse.json({
       ok: true,
       profile,
       facts,
+      liveDiscovery,
       matchSummary,
     });
   } catch (err) {
